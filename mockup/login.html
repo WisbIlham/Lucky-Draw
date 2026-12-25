@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Log in · Lucky draw</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap"><link rel="stylesheet" href="app.css">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Log in · Siapa Bertuah</title><link rel="icon" type="image/svg+xml" href="logo.svg"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap"><link rel="stylesheet" href="app.css">
 <style>
 body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height:100vh}main{padding:40px clamp(20px,5vw,72px);width:min(560px,100%);align-self:center}main h1{margin-bottom:6px}main>p{margin-bottom:24px}
 #art{position:relative;overflow:hidden;background:#1b1310}#art svg{position:absolute;inset:0;width:100%;height:100%}
@@ -8,13 +8,13 @@ body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height
 <script src="shared.js"></script><script>(()=>{
 const $=s=>document.querySelector(s), go=u=>location.href=u.role==='super'?'superadmin':'events';
 $('#art').innerHTML=artSvg(THEMES.warisan).replace('xMidYMid','xMinYMax');
-function view(){const reg=location.hash==='#register';document.title=(reg?'Register':'Log in')+' · Lucky draw';
- $('#m').innerHTML=reg?`<h1>Create a free account</h1><p class="mute">Make your own events. Each one gets its own link for the stage screen.</p><form novalidate>
+function view(){const reg=location.hash==='#register';document.title=(reg?'Register':'Log in')+' · Siapa Bertuah';
+ $('#m').innerHTML=reg?`<p style="margin-bottom:26px"><a href="./.." style="color:inherit;text-decoration:none;font:700 21px 'Space Grotesk',Arial"><img src="logo.svg" alt="" width="30" height="30" style="vertical-align:-.28em;margin-right:9px">Siapa Bertuah</a></p><h1>Create a free account</h1><p class="mute">Make your own events. Each one gets its own link for the stage screen.</p><form novalidate>
  <label class="f">Your name<input id="name" autocomplete="off"></label><label class="f">Company or group (optional)<input id="org" autocomplete="off"></label><label class="f">Email<input id="email" type="email" autocomplete="off"></label>
  <label class="f">Password<input type="password" value="demo-only" readonly></label>
  <label class="ck"><input type="checkbox" id="ok"><span>I have permission to use the participant list I upload, and I will use it only for my event.</span></label>
  <p class="err" id="err" role="alert"></p><button class="b p wide">Create account</button></form><p class="mute" style="margin-top:16px">Already have an account? <a href="#login">Log in</a></p><p class="mute" style="margin-top:10px">Demo: the password box is locked, and what you type stays in this browser.</p>`
- :`<h1>Lucky draw</h1><p class="mute">Log in to manage your events.</p><form novalidate>
+ :`<p style="margin-bottom:26px"><a href="./.." style="color:inherit;text-decoration:none;font:700 21px 'Space Grotesk',Arial"><img src="logo.svg" alt="" width="30" height="30" style="vertical-align:-.28em;margin-right:9px">Siapa Bertuah</a></p><h1>Log in</h1><p class="mute">Manage your events and run your draws.</p><form novalidate>
  <label class="f">Email<input id="email" type="email" autocomplete="off"></label><label class="f">Password<input type="password" value="demo-only" readonly></label>
  <p class="err" id="err" role="alert"></p><button class="b p wide">Log in</button></form><p class="mute" style="margin-top:16px">New here? <a href="#register">Create a free account</a></p>
  <div class="try"><p class="mute">Demo: pick an account to look around. Passwords are not checked yet.</p><div class="row">${['aisyah','daniel','priya','webimpian'].map(id=>{const u=load().users[id];return u?`<button class="b" type="button" data-id="${id}">${u.role?'Superadmin':esc(u.name)}</button>`:''}).join('')}</div></div>`;

@@ -80,7 +80,7 @@ function sampleEvent() {
 const slugify = (s, or) => String(s).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40).replace(/-+$/, '') || or;
 const free = (s, taken) => { let n = 1, x = s; while (taken.has(x)) x = s + '-' + ++n; return x; };
 /* Links look like site/organiser/event. The organiser part is unique, and the event part is unique for that organiser. */
-const RESERVED = ['login','register','events','admin','superadmin','public','photos','mockup','api','help','about','www','webimpian'];
+const RESERVED = ['login','register','events','admin','superadmin','public','photos','mockup','api','help','about','www','webimpian','siapa-bertuah','siapabertuah'];
 const userSlug = (d, name, id) => free(slugify(name, 'organiser'), new Set([...RESERVED, ...Object.values(d.users).filter(u => u.id !== id).flatMap(u => [u.slug, ...(u.oldSlugs || [])])]));
 const eventSlug = (d, owner, name, id) => free(slugify(name, 'event'), new Set(Object.values(d.events).filter(e => e.owner === owner && e.id !== id).flatMap(e => [e.code, ...(e.old || [])])));
 const HERE = new URL('.', document.currentScript.src).href, SITE = HERE.replace(/\/mockup\/$/, '/');

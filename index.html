@@ -4,16 +4,85 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Lucky draw</title>
+<title>Siapa Bertuah · Free lucky draw for any event</title>
+<link rel="icon" type="image/svg+xml" href="mockup/logo.svg">
+<meta name="description" content="Free lucky draw for any event. Upload your list, add prizes and draw winners live on the big screen.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap">
 <style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;font:17px/1.5 system-ui,sans-serif;color:#1a1010;background:#fff}
-main{width:min(460px,calc(100% - 40px));padding:32px 0}h1{color:#c41e3a;margin:0 0 4px;font-size:34px}p{color:#5f5754;margin:0 0 22px}
-a{display:block;padding:16px 18px;border-radius:10px;border:1px solid #b9b2ae;color:inherit;text-decoration:none;margin-bottom:12px}
-a b{display:block}a.p{background:#c41e3a;border-color:#c41e3a;color:#fff}a:focus-visible{outline:3px solid #1a1010;outline-offset:2px}
+:root{--ink:#15110f;--mute:#5d5753;--line:#dedad6;--soft:#f5f3f1;--red:#c81e3a;--deep:#2b0a14}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}body{margin:0;font:17px/1.55 Inter,Arial,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;line-height:1.08;margin:0;text-wrap:balance}h2{font-size:clamp(28px,3.4vw,42px)}h3{font-size:21px}p{margin:0}
+.in{width:min(1240px,100% - 40px);margin:auto}
+.b{font:600 16px Inter,Arial;min-height:48px;padding:0 20px;border-radius:8px;border:1px solid #bbb3ae;background:#fff;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap}.b:hover{background:var(--soft)}.b.p{background:var(--red);border-color:var(--red);color:#fff}.b.p:hover{background:#a81730}.b.g{background:none;border-color:#8a5a67;color:#fff}.b.g:hover{background:#431624}
+:focus-visible{outline:3px solid #ff9db0;outline-offset:3px}
+#top{background:var(--deep);color:#fff;padding-bottom:clamp(36px,5vw,72px)}
+header{display:flex;align-items:center;gap:12px;padding:18px 0}header strong{font:700 24px 'Space Grotesk',Arial;margin-right:auto}
+.hero{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.5fr);gap:clamp(28px,4vw,60px);align-items:center;padding-top:clamp(20px,3.5vw,52px)}
+h1{font-size:clamp(38px,4.7vw,62px)}.hero p{color:#ecd5da;font-size:19px;margin:20px 0 28px;max-width:34ch}
+#stage{aspect-ratio:16/9;position:relative;overflow:hidden;border-radius:12px;background:#4a0d1c;box-shadow:0 0 0 8px #120409,0 0 0 9px #6b3644,0 30px 60px #0008}#stage iframe{width:1280px;height:720px;border:0;position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}
+.ctl{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:26px}.ctl span{color:#d8b6be;font-size:15px}
+section{padding-block:clamp(48px,6.5vw,92px)}section h2+p{color:var(--mute);margin-top:12px;max-width:60ch}
+.steps{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px)}.steps svg{display:block;width:100%;background:var(--soft);border-radius:12px;margin-bottom:20px}.steps p{color:var(--mute);margin-top:8px}
+#looks{background:var(--soft)}.th{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,46%),1fr));gap:16px;margin-top:34px}.th button{font:600 16px Inter,Arial;color:var(--ink);text-align:left;padding:0;border:0;background:none;cursor:pointer}.th svg{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;margin-bottom:10px;transition:transform .2s}.th button:hover svg{transform:translateY(-3px)}.th .own{border:2px dashed #b9b2ae;border-radius:10px;aspect-ratio:16/9;display:grid;place-items:center;text-align:center;padding:14px;color:var(--mute);font-size:16px}
+.fair{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(28px,6vw,90px)}dl{margin:0}dt{font:700 20px/1.2 'Space Grotesk',Arial}dd{margin:6px 0 0;color:var(--mute)}dl div{padding:20px 0;border-top:1px solid var(--line)}dl div:first-child{border:0;padding-top:0}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}summary{font-weight:600;font-size:18px;padding:18px 0;cursor:pointer}details p{color:var(--mute);padding-bottom:20px;max-width:68ch}.faq{margin-top:28px}
+#end{background:var(--red);color:#fff}#end .in{display:flex;justify-content:space-between;align-items:center;gap:26px;flex-wrap:wrap}#end .b{border-color:#fff}
+footer{background:var(--deep);color:#d8b6be;font-size:15px;padding:26px 0}footer .in{display:flex;justify-content:space-between;gap:12px 30px;flex-wrap:wrap}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.hero p{max-width:none}.fair{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.steps{grid-template-columns:minmax(0,1fr)}header .p{display:none}#stage{box-shadow:0 0 0 5px #120409,0 0 0 6px #6b3644}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.th svg{transition:none}}
 </style>
 </head>
-<body><main>
-<h1>Lucky draw</h1><p>Free lucky draw for any event. This is a demo: open every page in the same browser.</p>
-<a class="p" href="mockup/login#register"><b>Create a free account</b>Make an event and get its stage screen link</a>
-<a href="mockup/login"><b>Log in</b>Use a demo organiser or the superadmin account</a>
-</main></body></html>
+<body>
+<div id="top"><div class="in">
+<header><strong><img src="mockup/logo.svg" alt="" width="32" height="32" style="vertical-align:-.28em;margin-right:9px">Siapa Bertuah</strong><span id="acc" style="display:flex;gap:10px"><a class="b g" href="mockup/login">Log in</a><a class="b p" href="mockup/login#register">Create free account</a></span></header>
+<div class="hero"><div><h1>Free lucky draw for any event</h1><p>Upload your list, add your prizes, and draw the winners live on the big screen.</p><a class="b p" href="mockup/login#register">Create free account</a></div>
+<div><div id="stage"></div><div class="ctl"><button class="b" id="draw">Draw 3 winners</button><span id="say">Try it. The names are examples.</span></div></div></div>
+</div></div>
+
+<section><div class="in"><h2>Ready in three steps</h2>
+<ol class="steps">
+<li><svg viewBox="0 0 320 190" aria-hidden="true"><rect x="62" y="28" width="196" height="134" rx="8" fill="#fff" stroke="#dedad6" stroke-width="2"/><path d="M62 36a8 8 0 0 1 8-8h180a8 8 0 0 1 8 8v22H62z" fill="#1f8a4c"/><g fill="#d5cfca"><path d="M78 74h44v9H78zM140 74h70v9h-70zM78 98h44v9H78zM140 98h88v9h-88zM78 122h44v9H78zM140 122h58v9h-58zM78 146h44v6H78zM140 146h78v6h-78z"/></g><g fill="#fff"><path d="M78 39h30v8H78zM140 39h44v8h-44z"/></g><circle cx="252" cy="142" r="27" fill="#c81e3a"/><path d="M252 155v-24m-10 9 10-10 10 10" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>1. Upload your list</h3><p>Use Excel or CSV, or paste the rows. Choose which details to show, such as name, ticket number or department.</p></li>
+<li><svg viewBox="0 0 320 190" aria-hidden="true"><g fill="#fff" stroke="#dedad6" stroke-width="2"><rect x="34" y="40" width="76" height="110" rx="8"/><rect x="122" y="40" width="76" height="110" rx="8"/></g><rect x="210" y="28" width="82" height="126" rx="8" fill="#f6cf69"/><g id="gift"><rect x="50" y="72" width="44" height="30" fill="#c81e3a"/><rect x="46" y="62" width="52" height="12" fill="#e0405a"/><path d="M68 62h8v40h-8z" fill="#f6cf69"/></g><use href="#gift" x="88"/><use href="#gift" x="179" y="-2"/><g fill="#d5cfca"><path d="M48 118h48v8H48zM56 132h32v7H56zM136 118h48v8h-48zM144 132h32v7h-32z"/></g><path d="M226 116h50v9h-50zM234 131h34v8h-34z" fill="#8a5a12"/></svg><h3>2. Add your prizes</h3><p>Set the picture, how many to give, and how many winners show with each click. The grand prize gets its own stage.</p></li>
+<li><svg viewBox="0 0 320 190" aria-hidden="true"><rect x="36" y="22" width="190" height="112" rx="6" fill="#2b0a14"/><path d="M36 28a6 6 0 0 1 6-6h28c0 50-10 80-34 92zM226 28a6 6 0 0 0-6-6h-28c0 50 10 80 34 92z" fill="#c81e3a"/><rect x="78" y="62" width="50" height="30" rx="4" fill="#fbeed6"/><rect x="134" y="62" width="50" height="30" rx="4" fill="#fbeed6"/><path d="M88 74h30v6H88zM144 74h30v6h-30z" fill="#2b0a14"/><path d="M127 134h8v24h-8zM96 158h70v6H96z" fill="#a39b96"/><rect x="216" y="104" width="82" height="54" rx="5" fill="#fff" stroke="#a39b96" stroke-width="3"/><path d="M206 160h102l-8 9h-86z" fill="#a39b96"/><rect x="232" y="122" width="50" height="19" rx="4" fill="#c81e3a"/></svg><h3>3. Open the screen and draw</h3><p>Each event has its own link. Show it on the stage screen, then run the draw from your admin page.</p></li>
+</ol></div></section>
+
+<section id="looks"><div class="in"><h2>Choose a theme for your event</h2><p>Click one to see it on the stage above. You can also change the colours, layout, logo, music and sounds.</p><div class="th" id="th"></div></div></section>
+
+<section><div class="in fair"><div><h2>Every draw is random</h2><p>Your guests see the names roll and stop on the screen.</p></div>
+<dl><div><dt>Same chance for everyone</dt><dd>Everyone who can win a prize has an equal chance in every draw.</dd></div>
+<div><dt>One person, one prize</dt><dd>Winners leave the next draws. You can turn this off if people may win again.</dd></div>
+<div><dt>Special awards are labelled</dt><dd>When the organiser chooses who gets an award, the stage screen says so.</dd></div>
+<div><dt>A list to keep</dt><dd>Export the winners, with their prizes and the time of each draw.</dd></div></dl></div></section>
+
+<section style="padding-top:0"><div class="in"><h2>Questions</h2><div class="faq">
+<details><summary>Is it really free?</summary><p>Yes. Create an account and use it for your own events.</p></details>
+<details><summary>Can several events run at the same time?</summary><p>Yes. Each event has its own link, list, prizes and winners, so one draw never changes another.</p></details>
+<details><summary>Can I stop people from seeing the screen early?</summary><p>Yes. Close the screen until your event starts. Anyone who opens the link sees a closed page.</p></details>
+<details><summary>Can I use my real participant list now?</summary><p>Not yet. This is a demo version: it keeps everything in one browser, passwords are not checked, and all pages must be open in that same browser. Please use example names for now.</p></details>
+</div></div></section>
+
+<section id="end"><div class="in"><h2>Make your first event</h2><a class="b" href="mockup/login#register">Create free account</a></div></section>
+<footer><div class="in"><span>Siapa Bertuah by Webimpian. Demo version.</span><a href="mockup/login" style="color:#fff">Log in with a demo account</a></div></footer>
+
+<script src="mockup/shared.js"></script><script>{
+const $ = s => document.querySelector(s); let theme = 'gala', wait;
+const stage = $('#stage'), fit = () => { const f = stage.firstChild; if (f) f.style.transform = `scale(${stage.clientWidth / 1280})`; };
+const seen = new ResizeObserver(fit); seen.observe(stage);
+function play(lead) {
+  const f = document.createElement('iframe'); f.title = 'Example of the stage screen'; f.tabIndex = -1; f.src = `mockup/public.html?preview&sample&demo=${theme}&play=${Date.now() + lead}`;
+  stage.style.background = THEMES[theme].bg; stage.replaceChildren(f); fit(); $('#draw').disabled = true; $('#say').textContent = 'Drawing...';
+  clearTimeout(wait); wait = setTimeout(() => { $('#draw').disabled = false; $('#draw').textContent = 'Draw again'; $('#say').textContent = `${THEMES[theme].name} theme. The names are examples.`; }, lead + 4600);
+}
+$('#draw').onclick = () => play(700);
+$('#th').innerHTML = Object.entries(THEMES).map(([k, t]) => `<button data-t="${k}">${artSvg(t)}${t.name}</button>`).join('') + '<div class="own">Or use your own background picture</div>';
+$('#th').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; theme = b.dataset.t; play(1100); scrollTo({top: 0}); };
+const d = readDb(), u = d?.users && me(d);
+if (u) { // already logged in: every button goes to their own page
+  const to = u.role === 'super' ? ['mockup/superadmin', 'Superadmin'] : ['mockup/events', 'My events'];
+  $('#acc').innerHTML = `<a class="b p" style="display:inline-flex" href="${to[0]}">${to[1]}</a>`;
+  document.querySelectorAll('a[href$="#register"]').forEach(x => { x.href = to[0]; x.textContent = 'Open ' + to[1]; }); $('#end h2').textContent = 'Ready for your next draw?';
+}
+play(1500);
+}</script>
+</body></html>

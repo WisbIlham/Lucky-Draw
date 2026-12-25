@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lucky draw screen</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Siapa Bertuah</title><link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Inter:wght@400;600&family=Marcellus&family=Playfair+Display:wght@700&family=Space+Grotesk:wght@600;700&display=swap">
 <style>
 *{box-sizing:border-box;min-width:0}html,body{height:100%;margin:0}
@@ -171,8 +171,10 @@ function showSlides(ev, i) {
     const old = [...box.children]; box.append(im); if (!calm) im.animate([{opacity:0},{opacity:1}], 700); setTimeout(() => old.forEach(o => o.remove()), 700); };
   show(i); if (sec && ids.length > 1) timers.push(setInterval(() => show(++i), sec * 1000));
 }
+let demo = null; // homepage example: made up here, nothing is read or saved
+if (preview && THEMES[q.get('demo')]) { demo = addPhotos(sampleEvent()); demo.theme = q.get('demo'); demo.seconds = 4; demo.confetti = 6; demo.people = drawFrom(demo.people, demo.people.length); }
 function render(force) {
-  const all = load(), found = wanted && findEvent(all, wanted); evId = found?.id || '';
+  const all = demo ? null : load(), found = demo ? structuredClone(demo) : wanted && findEvent(all, wanted); evId = found?.id || '';
   const shut = !preview && (!found || !isOpen(evId) || !liveRaw(evId) || all.users[found.owner]?.status !== 'active' || !!all.blocked?.[evId]); document.body.classList.toggle('shut', shut);
   if (shut) { if (last !== 'shut') { last = 'shut'; lookLast = ''; timers.forEach(clearTimeout); timers = []; document.body.classList.remove('full','grand'); $('#slide').replaceChildren(); $('#art').innerHTML = ''; $('#art').style.backgroundImage = ''; $('#head').innerHTML = $('#foot').textContent = ''; for (const k of ['logo','partners']) { $('#'+k).innerHTML = ''; $('#'+k).style.display = 'none'; }
     $('#mid').innerHTML = found ? '<h2>This page is closed</h2><p class="note">Please wait for the organiser to open it.</p>' : '<h2>Event not found</h2><p class="note">Check the link with the organiser. Each event has its own link.</p>'; } return; }

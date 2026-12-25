@@ -1,4 +1,4 @@
-# Lucky Draw
+# Siapa Bertuah
 
 A lucky draw for any event. Organisers register, make their own events, and each event has its own link for the stage screen. A superadmin page shows every event and user. Plain HTML, CSS and JavaScript, no build step.
 
@@ -6,7 +6,7 @@ A lucky draw for any event. Organisers register, make their own events, and each
 
     python3 mockup/serve.py
 
-Then open http://127.0.0.1:8947/login
+Then open http://127.0.0.1:8947/
 
 Each stage screen has its own link: `site/organiser/event`. On GitHub Pages, `404.html` opens these links.
 

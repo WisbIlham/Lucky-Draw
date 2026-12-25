@@ -1,5 +1,5 @@
 /* Shared by admin.html and public.html. Mockup storage = localStorage (real system: server + websocket). */
-const KEY = 'luckydraw-mockup-v2';
+const KEY = 'luckydraw-mockup-v3', OLD = 'luckydraw-mockup-v2'; // own name, so a tab still open on the older version cannot overwrite this data
 const uid = () => Math.random().toString(36).slice(2, 9);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -36,7 +36,11 @@ function warisanArt() {
 const THEMES = {
   warisan: {name:'Warisan', bg:'#1b1310', bg2:'#4a382c', ink:'#fbeed6', card:'#f8e3c0', cardInk:'#3b1a10', accent:'#e0a93b', gold:true, font:"'Playfair Display',Georgia,serif", art:warisanArt()},
   gala: {name:'Gala dinner', bg:'#4a0d1c', bg2:'#7d1a30', ink:'#fff4e4', card:'#fff8ee', cardInk:'#4a0d1c', accent:'#f0c36a', font:"'Playfair Display',Georgia,serif",
-    art:`<ellipse cx="800" cy="880" rx="900" ry="170" fill="#2f0610"/><path d="M620 0h360l330 900H290z" fill="#fff" opacity=".05"/>${[0,1].map(s=>`<g transform="${s?'translate(1600 0) scale(-1 1)':''}"><path d="M0 0h330c-20 240-90 420-250 520 60 130 70 250 60 380H0z" fill="#a3203d"/><path d="M70 0h70c0 230-40 390-110 500 40 130 40 270 30 400H20c10-150 0-280-20-390C60 380 80 200 70 0zM230 0h50c-20 220-70 370-190 480C180 350 225 190 230 0z" fill="#7d1530"/><path d="M0 500c40 20 80 20 105 5l-10 34c-30 14-65 12-95 0z" fill="#f0c36a"/></g>`).join('')}<path d="M0 0h1600v60c-100 60-200 60-267 0-100 60-200 60-267 0-100 60-200 60-266 0-100 60-200 60-267 0-100 60-200 60-267 0-100 60-200 60-266 0z" fill="#8c1833"/>`},
+    art:`<defs><linearGradient id="gf" gradientUnits="userSpaceOnUse" x1="0" x2="34" y2="3" spreadMethod="reflect"><stop stop-color="#57091d"/><stop offset=".45" stop-color="#9c1a38"/><stop offset="1" stop-color="#cf3553"/></linearGradient><linearGradient id="gv" x2="0" y2="1"><stop stop-color="#5d0a20"/><stop offset=".55" stop-color="#a81d3d"/><stop offset="1" stop-color="#d23c58"/></linearGradient><linearGradient id="gg" x2="0" y2="1"><stop stop-color="#fff0b8"/><stop offset=".5" stop-color="#e9b64f"/><stop offset="1" stop-color="#9a6416"/></linearGradient><radialGradient id="gb" cx=".5" cy=".42" r=".62"><stop stop-color="#b52a48"/><stop offset=".55" stop-color="#6d1229"/><stop offset="1" stop-color="#2c0410"/></radialGradient><linearGradient id="gw" x2="0" y2="1"><stop stop-color="#7c3a1c"/><stop offset="1" stop-color="#2a0d08"/></linearGradient><radialGradient id="gp"><stop stop-color="#ffe3a3" stop-opacity=".6"/><stop offset="1" stop-color="#ffe3a3" stop-opacity="0"/></radialGradient><linearGradient id="gs"><stop stop-color="#1c020a" stop-opacity="0"/><stop offset="1" stop-color="#1c020a" stop-opacity=".6"/></linearGradient></defs>
+    <rect width="1600" height="900" fill="url(#gb)"/>${Array.from({length:26},(_,i)=>`<circle cx="${330+(i*373)%940}" cy="${150+(i*197)%520}" r="${7+(i*5)%22}" fill="${i%3?'#ffcf7a':'#ff8d8d'}" opacity="${.05+(i%4)*.03}"/>`).join('')}
+    <path d="M0 772h1600v128H0z" fill="url(#gw)"/>${Array.from({length:15},(_,i)=>`<path d="M${800+(i-7)*92} 772L${800+(i-7)*190} 900" stroke="#1d0805" stroke-width="3" opacity=".55"/>`).join('')}<path d="M0 768h1600v8H0z" fill="url(#gg)"/><ellipse cx="800" cy="835" rx="620" ry="62" fill="url(#gp)"/>
+    ${[0,1].map(s=>`<g transform="${s?'translate(1600 0) scale(-1 1)':''}"><path d="M0 0h300c-6 230-70 400-206 505 74 120 92 250 84 395H0z" fill="url(#gf)"/><path d="M150 0h150c-6 230-70 400-206 505 74 120 92 250 84 395h-60c10-150-20-280-80-385C130 400 160 200 150 0z" fill="url(#gs)"/><path d="M0 474c44 30 78 38 112 20l-14 42c-34 16-66 10-98-8z" fill="url(#gg)"/><g transform="translate(98 520)"><circle r="17" fill="url(#gg)"/><path d="M-15 14h30l9 82h-48z" fill="url(#gg)"/><path d="M-9 20l-6 74M-1 20l-1 76M8 20l7 74" stroke="#8a5512" stroke-width="3"/></g></g>`).join('')}
+    ${Array.from({length:5},(_,i)=>{const x=i*320;return `<path d="M${x} 0h320v112q-160 84-320 0z" fill="url(#gv)"/><path d="M${x+20} 40q140 78 280 0M${x+60} 14q100 50 200 0" fill="none" stroke="#5d0a20" stroke-width="5" opacity=".4"/><path d="M${x} 116q160 84 320 0" fill="none" stroke="#e9b64f" stroke-width="15" stroke-dasharray="4 3"/><path d="M${x} 110q160 84 320 0" fill="none" stroke="#ffe6a0" stroke-width="4"/>`}).join('')}${Array.from({length:6},(_,i)=>`<g transform="translate(${i*320} 112)"><circle r="12" fill="url(#gg)"/><path d="M-9 8h18l6 46h-30z" fill="url(#gg)"/></g>`).join('')}`},
   raya: {name:'Hari Raya', bg:'#0c4a3e', bg2:'#17705c', ink:'#fdf8e6', card:'#fffbea', cardInk:'#0c4a3e', accent:'#f6cf5b', font:"'Marcellus',Georgia,serif",
     art:`<path d="M1330 90a130 130 0 1 0 90 215 105 105 0 1 1-90-215z" fill="#f6cf5b"/>${[[150,250],[300,150],[1510,190]].map(([x,y])=>`<path d="M${x} 0V${y}" stroke="#f6cf5b" stroke-width="3"/><g transform="translate(${x} ${y+62}) rotate(45)"><rect x="-46" y="-46" width="92" height="92" fill="#8fc65a"/><path d="M-46-46h23v92h-23zM0-46h23v92H0z" fill="#5c9a3a"/><path d="M-46-23H46M-46 23H46" stroke="#d5ec9f" stroke-width="10" stroke-dasharray="23 23"/></g><path d="M${x} ${y+126}c-12 30-20 50-16 90M${x} ${y+126}c12 30 20 50 16 90" stroke="#8fc65a" stroke-width="7" fill="none"/>`).join('')}<path d="M0 900V760h180v-50c0-60 60-100 100-130 40 30 100 70 100 130v50h220v140zM1040 900V780h170v-60c0-80 70-130 130-170 60 40 130 90 130 170v60h130v120z" fill="#083329"/><path d="M90 900V560l20-40 20 40v340zM1520 900V520l18-44 18 44v380z" fill="#083329"/>`},
   cny: {name:'Chinese New Year', bg:'#b3131b', bg2:'#d92a26', ink:'#fff3d6', card:'#fff6df', cardInk:'#a01018', accent:'#ffd76a', font:"'Marcellus',Georgia,serif",
@@ -44,13 +48,13 @@ const THEMES = {
   xmas: {name:'Christmas', bg:'#17365c', bg2:'#3c6a96', ink:'#ffffff', card:'#ffffff', cardInk:'#17365c', accent:'#ff8b7b', font:"'Playfair Display',Georgia,serif",
     art:`<circle cx="1330" cy="170" r="75" fill="#f4f7ff"/>${Array.from({length:60},(_,i)=>`<circle cx="${(i*397)%1600}" cy="${(i*211)%760}" r="${2+i%4}" fill="#fff" opacity=".7"/>`).join('')}<path d="M0 740c300-120 600-60 860-10s500 20 740-60v230H0z" fill="#a9c5de"/>${[[130,820,1.2],[290,850,.8],[1330,850,.85],[1490,820,1.25]].map(([x,y,k])=>`<g transform="translate(${x} ${y}) scale(${k})"><rect x="-12" y="-20" width="24" height="50" fill="#5b3a2c"/><path d="M0-330L70-210H35L95-110H50L120-10h-240l70-100h-45l60-100h-35z" fill="#1f6b52"/><path d="M0-330L70-210H35L95-110H50L120-10H20z" fill="#154c3b"/><path d="M0-352l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#ffd97a"/></g>`).join('')}<path d="M0 840c400-70 1100-60 1600 0v60H0z" fill="#fff"/>`},
   family: {name:'Family day', bg:'#1f8fd0', bg2:'#7fd0f0', ink:'#07263b', card:'#ffffff', cardInk:'#07263b', accent:'#ff5a3c', font:"'Baloo 2','Trebuchet MS',sans-serif",
-    art:`<circle cx="1400" cy="190" r="95" fill="#ffd93b"/><g fill="#fff"><path d="M170 300a50 50 0 0 1 90-30 60 60 0 0 1 110 20 40 40 0 0 1 0 60H190a30 30 0 0 1-20-50z"/><path d="M1060 210a40 40 0 0 1 72-24 48 48 0 0 1 88 16 32 32 0 0 1 0 48h-144a24 24 0 0 1-16-40z"/></g><path d="M0 40Q800 170 1600 40" stroke="#07263b" stroke-width="4" fill="none"/>${Array.from({length:16},(_,i)=>{const x=50+i*100,t=x/1600,y=40+260*t*(1-t);return `<path d="M${x-32} ${y}h64l-32 70z" fill="${['#ff5a3c','#ffd93b','#ffffff','#17a673'][i%4]}"/>`}).join('')}<path d="M0 760c350-110 700-70 900-20s450 30 700-50v210H0z" fill="#4cb85c"/><path d="M0 840c400-60 1000-60 1600-10v70H0z" fill="#2f9447"/>`},
+    art:`<circle cx="1400" cy="190" r="95" fill="#ffd93b"/><g fill="#fff"><path d="M170 300a50 50 0 0 1 90-30 60 60 0 0 1 110 20 40 40 0 0 1 0 60H190a30 30 0 0 1-20-50z"/><path d="M1060 210a40 40 0 0 1 72-24 48 48 0 0 1 88 16 32 32 0 0 1 0 48h-144a24 24 0 0 1-16-40z"/></g>${[0,1].map(k=>`<g transform="${k?'translate(1600 0) scale(-1 1)':''}"><path d="M0 50Q260 210 580 0" stroke="#07263b" stroke-width="4" fill="none"/>${Array.from({length:7},(_,i)=>{const t=.06+i*.14,x=520*t*(1-t)+580*t*t,y=50*(1-t)*(1-t)+420*t*(1-t);return `<path d="M${x-26} ${y+(i<3?-9:9)}L${x+26} ${y+(i<3?7:-9)}L${x} ${y+64}z" fill="${['#ff5a3c','#ffd93b','#fff','#17a673'][(i+k)%4]}"/>`}).join('')}</g>`).join('')}<path d="M0 760c350-110 700-70 900-20s450 30 700-50v210H0z" fill="#4cb85c"/><path d="M0 840c400-60 1000-60 1600-10v70H0z" fill="#2f9447"/>`},
   corporate: {name:'Corporate', bg:'#ffffff', bg2:'#ffffff', ink:'#111111', card:'#111111', cardInk:'#ffffff', accent:'#0a5c42', font:"'Space Grotesk',Arial,sans-serif",
     art:`<path d="M0 0h420L0 420z" fill="#b8f5d0"/><circle cx="1500" cy="800" r="330" fill="#b8f5d0"/><circle cx="1500" cy="800" r="190" fill="#111"/><path d="M0 900V700l200 200z" fill="#111"/>`}
 };
 const themeOf = ev => { const t = {...(THEMES[ev.theme] || THEMES.warisan)}; const c = ev.colors || {}; for (const k in c) if (c[k]) t[k] = c[k]; if (c.bg) t.bg2 = c.bg; return t; };
 const GIFT = `<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="14" y="44" width="72" height="46" rx="4" fill="#a3202f"/><path d="M50 44h36v42a4 4 0 0 1-4 4H50z" fill="#7d1320"/><rect x="8" y="30" width="84" height="18" rx="4" fill="#c22d3d"/><path d="M42 30h16v60H42z" fill="#eab94f"/><path d="M50 30C30 30 20 20 28 12s20 4 22 18c2-14 14-26 22-18s-2 18-22 18z" fill="none" stroke="#eab94f" stroke-width="6"/></svg>`;
-const prizePic = p => p.img ? `<img ${p.photo ? 'class="ph"' : ''} src="${esc(p.img)}" alt="">` : GIFT; // photo = fills the frame; other pictures show whole
+const prizePic = p => p.img ? `<img ${p.photo ? 'class="ph"' : ''} src="${esc(p.img.startsWith('photos/') ? HERE + p.img : p.img)}" alt="">` : GIFT; // photo = fills the frame; other pictures show whole
 const STOCK = [[/voucher/i, 'voucher'], [/air ?fryer/i, 'air-fryer'], [/langkawi/i, 'langkawi'], [/award/i, 'trophy'], [/\btv\b/i, 'tv']];
 const addPhotos = ev => { if (ev.photoSet) return ev; for (const p of ev.prizes) { const s = !p.img && STOCK.find(([r]) => r.test(p.name)); if (s) { p.img = `photos/${s[1]}.jpg`; p.photo = true; } } ev.photoSet = true; return ev; }; // once per event, so a removed picture stays removed
 const artSvg = t => `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g${t.bg.slice(1)}" x2="0" y2="1"><stop stop-color="${t.bg}"/><stop offset="1" stop-color="${t.bg2}"/></linearGradient></defs><rect width="1600" height="900" fill="url(#g${t.bg.slice(1)})"/>${t.art}</svg>`;
@@ -72,18 +76,93 @@ function sampleEvent() {
       {id:uid(),name:'Grand prize: 55-inch TV',qty:1,batch:1,list:'',type:'draw',award:[]}],
     winners:[], stage:{view:'idle'}};
 }
-function load() {
-  try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.events[d.cur]) return d; } catch {}
-  const e = sampleEvent(), d = {cur:e.id, events:{[e.id]:e}}; save(d); return d;
+/* Accounts, events and links. Real system: server + database. In the mockup everything stays in this browser. */
+const slugify = (s, or) => String(s).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40).replace(/-+$/, '') || or;
+const free = (s, taken) => { let n = 1, x = s; while (taken.has(x)) x = s + '-' + ++n; return x; };
+/* Links look like site/organiser/event. The organiser part is unique, and the event part is unique for that organiser. */
+const RESERVED = ['login','register','events','admin','superadmin','public','photos','mockup','api','help','about','www','webimpian'];
+const userSlug = (d, name, id) => free(slugify(name, 'organiser'), new Set([...RESERVED, ...Object.values(d.users).filter(u => u.id !== id).flatMap(u => [u.slug, ...(u.oldSlugs || [])])]));
+const eventSlug = (d, owner, name, id) => free(slugify(name, 'event'), new Set(Object.values(d.events).filter(e => e.owner === owner && e.id !== id).flatMap(e => [e.code, ...(e.old || [])])));
+const HERE = new URL('.', document.currentScript.src).href, SITE = HERE.replace(/\/mockup\/$/, '/');
+const readDb = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
+const writeDb = d => { try { localStorage.setItem(KEY, JSON.stringify(d)); return true; } catch { return false; } };
+const eventPath = (ev, d = load()) => (d.users[ev.owner]?.slug || 'organiser') + '/' + ev.code, eventUrl = (ev, d) => SITE + eventPath(ev, d);
+const DAY = 864e5;
+
+function drawSample(ev, p, n, at) { // demo results, drawn at random like the real button
+  const ppl = drawFrom(pool(ev, p), n); ev.winners.push(...ppl.map(x => ({id:uid(), prize:p.id, prizeName:p.name, person:x.id, type:p.type, at})));
+  ev.stage = {view:'draw', prize:p.id, ids:ppl.map(x => x.id), at};
 }
-/* The public screen reads only this copy. Admin edits stay private until sent. */
-const LIVE = KEY + '-live';
-const OPEN = KEY + '-open'; // public screen open or closed
-const isOpen = () => localStorage.getItem(OPEN) !== '0';
-const liveRaw = () => localStorage.getItem(LIVE);
-const forPublic = ev => JSON.stringify({...ev, sound: undefined, volume: undefined, music: undefined, musicVol: undefined, wins: undefined}); // sound belongs to admin
-const sendLive = ev => { try { localStorage.setItem(LIVE, forPublic(ev)); return true; } catch { return false; } };
-function save(d) { try { localStorage.setItem(KEY, JSON.stringify(d)); return true; } catch { return false; } }
+function seedAccounts(d, live) { // made-up people, for review only
+  const now = Date.now(), u = (id, name, org, days, extra) => ({id, name, org, email:id + '@example.com', status:'active', joined:now - days * DAY, seen:now - days * DAY / 3, ...extra});
+  d.users = Object.fromEntries([u('webimpian','Webimpian team','Webimpian',60,{role:'super'}), u('aisyah','Aisyah Karim','Kelab Contoh',41), u('daniel','Daniel Lim','Syarikat Contoh',23), u('priya','Priya Nair','Persatuan Contoh',12), u('farid','Farid Osman','Contoh Trading',9,{status:'suspended'}), u('meiling','Tan Mei Ling','',2)].map(x => [x.id, x]));
+  for (const e of Object.values(d.events)) { e.owner = 'aisyah'; e.created ||= now - 3 * DAY; }
+  const add = (owner, name, tagline, theme, when, where, days, size, f) => { const e = sampleEvent(); Object.assign(e, {owner, name, tagline, theme, when, where, created:now - days * DAY}); e.people = e.people.slice(0, size); const a = e.prizes.find(p => p.type === 'award'); if (a) a.award = [e.people[7].id]; addPhotos(e); f?.(e); d.events[e.id] = e; live[e.id] = forPublic(e); };
+  add('daniel', 'Hari Keluarga 2026', 'Family day', 'family', 'Jumaat, 25 Disember 2026', 'Taman Contoh, Shah Alam', 8, 120, e => { drawSample(e, e.prizes[0], 5, now - 26 * 6e4); drawSample(e, e.prizes[0], 5, now - 14 * 6e4); });
+  add('priya', 'Annual Dinner', 'A night to remember', 'gala', 'Friday, 25 December 2026', 'Example Hotel, Penang', 5, 160, e => { drawSample(e, e.prizes[0], 5, now - 31 * 6e4); drawSample(e, e.prizes[1], 2, now - 6 * 6e4); });
+  add('aisyah', 'Jamuan Raya 2026', 'Cabutan bertuah', 'raya', 'Sabtu, 11 April 2026', 'Dewan Contoh, Kuala Lumpur', 40, 90, e => { e.prizes = e.prizes.slice(0, 2); drawSample(e, e.prizes[0], 10, now - 30 * DAY); drawSample(e, e.prizes[1], 4, now - 30 * DAY); e.ended = now - 30 * DAY; e.stage = {view:'idle'}; });
+  add('farid', 'Test Event', 'Lucky draw', 'corporate', '', '', 9, 20);
+}
+function moreDemo(d) { // past events, so the superadmin charts and lists have something to show
+  const now = Date.now(), live = {}, lines = [];
+  [['hakim','Hakim Zulkifli','Kelab Sukan Contoh',29],['suraya','Suraya Hamid','Sekolah Contoh',26],['jason','Jason Wong','Contoh Retail',18],['anitha','Anitha Raj','Yayasan Contoh',15],['zack','Zack Ibrahim','',6],['lina','Lina Mohd','Koperasi Contoh',1]].forEach(([id, name, org, j]) => { d.users[id] ??= {id, name, org, email:id + '@example.com', status:'active', joined:now - j * DAY, seen:now - j * DAY / 4}; });
+  [['hakim','Malam Anugerah Sukan','warisan',27,45,6],['suraya','Hari Guru','raya',24,40,8],['hakim','Futsal Night','corporate',20,30,4],['jason','Staff Lunch','cny',16,36,5],['anitha','Charity Dinner','gala',12,60,14],['jason','Warehouse Party','family',9,40,7],['anitha','Volunteer Day','family',6,50,10],['suraya','Year-end Gathering','xmas',4,60,12],['zack','Reunion 2026','gala',2,44,9],['hakim','Closing Ceremony','warisan',1,55,11]].forEach(([owner, name, theme, days, size, n]) => {
+    const e = sampleEvent(), at = new Date(now - days * DAY).setHours(20, 30, 0, 0); Object.assign(e, {owner, name, tagline:'Lucky draw', theme, when:new Date(at).toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long', year:'numeric'}), where:'Dewan Contoh', created:at - 2 * DAY, photoSet:true});
+    e.people = e.people.slice(0, size); e.prizes = [{...e.prizes[0], qty:n, batch:Math.min(n, 5)}]; for (let i = 0; i < n; i += 5) { const k = Math.min(5, n - i), t = at + i * 12e4; drawSample(e, e.prizes[0], k, t); lines.push({t, user:owner, text:`Drew ${k} winner${k === 1 ? '' : 's'} for ${e.prizes[0].name}`, ev:name, id:e.id}); }
+    e.ended = at + 36e5; e.stage = {view:'idle'}; lines.push({t:e.created, user:owner, text:'Created an event', ev:name, id:e.id}, {t:e.ended, user:owner, text:'Ended the event', ev:name, id:e.id}); d.events[e.id] = e; live[e.id] = forPublic(e); });
+  d.more = 1; giveLinks(d); if (!writeDb(d)) return;
+  try { for (const id in live) localStorage.setItem(LIVE + id, live[id]); localStorage.setItem(LOG, JSON.stringify([...readLog(), ...lines].sort((a, b) => b.t - a.t).slice(0, 200))); } catch {}
+}
+function giveLinks(d) { // older events had a random code; that code still opens them
+  for (const u of Object.values(d.users)) if (!u.role) u.slug ||= userSlug(d, u.org || u.name, u.id);
+  for (const e of Object.values(d.events)) if (!e.code || (d.links !== 1 && !e.old)) { const was = e.code; e.code = eventSlug(d, e.owner, e.name, e.id); if (was && was !== e.code) e.old = [was]; }
+  d.links = 1;
+}
+function load() {
+  let d = readDb(); if (d?.users) { if (d.links !== 1) { giveLinks(d); writeDb(d); } return d; }
+  if (load.temp) return load.temp; // storage is full: keep one copy for this page instead of making new ones
+  // first run with accounts: events from the older version are copied (the old data stays) and given to the first demo organiser
+  const live = {}; let old; try { old = JSON.parse(localStorage.getItem(OLD)); } catch {}
+  if (old?.events && Object.keys(old.events).length) { d = {events:old.events}; const o = localStorage.getItem(OLD + '-live'); if (o && old.events[old.cur]) live[old.cur] = o; }
+  else { const e = addPhotos(sampleEvent()); d = {events:{[e.id]:e}}; }
+  seedAccounts(d, live); giveLinks(d);
+  if (!writeDb(d)) return load.temp = d;
+  try { for (const id in live) localStorage.setItem(LIVE + id, live[id]); if (old && localStorage.getItem(OLD + '-open') === '0') localStorage.setItem(OPEN + old.cur, '0'); } catch {}
+  return d;
+}
+/* Save one thing at a time on top of what is stored now, so two organisers in two tabs never overwrite each other */
+const change = f => { const d = load(); return f(d) === false ? false : writeDb(d); };
+const saveEvent = ev => change(d => { if (!d.events[ev.id]) return false; d.events[ev.id] = ev; });
+const removeEvent = id => { change(d => { delete d.events[id]; }); localStorage.removeItem(LIVE + id); localStorage.removeItem(OPEN + id); };
+const findEvent = (d, x) => { // x = id, "organiser/event" or an old code
+  if (!x) return; if (Object.hasOwn(d.events, x)) return d.events[x]; const all = Object.values(d.events), [a, b] = String(x).split('/');
+  if (!b) return all.find(e => e.old?.includes(a));
+  const u = Object.values(d.users).find(u => u.slug === a) || Object.values(d.users).find(u => u.oldSlugs?.includes(a)); return u && (all.find(e => e.owner === u.id && e.code === b) || all.find(e => e.owner === u.id && e.old?.includes(b)));
+};
+
+/* The public screen reads only this copy, one for each event. Admin edits stay private until sent. */
+const LIVE = KEY + '-live:', OPEN = KEY + '-open:'; // + event id
+const isOpen = id => localStorage.getItem(OPEN + id) !== '0';
+const setOpen = (id, on) => localStorage.setItem(OPEN + id, on ? '1' : '0');
+const liveRaw = id => localStorage.getItem(LIVE + id);
+const forPublic = ev => JSON.stringify({...ev, owner: undefined, code: undefined, old: undefined, created: undefined, sound: undefined, volume: undefined, music: undefined, musicVol: undefined, wins: undefined}); // sound belongs to admin
+const sendLive = ev => { try { localStorage.setItem(LIVE + ev.id, forPublic(ev)); return true; } catch { return false; } };
+
+/* Who is logged in. Each tab can be a different person, so several events can be tried side by side. */
+const ME = 'luckydraw-user';
+const me = d => { const u = d.users[sessionStorage.getItem(ME) || localStorage.getItem(ME)]; return u && u.status === 'active' ? u : null; };
+const logIn = id => { sessionStorage.setItem(ME, id); localStorage.setItem(ME, id); change(d => { d.users[id].seen = Date.now(); }); };
+const logOut = () => { sessionStorage.removeItem(ME); localStorage.removeItem(ME); location.href = 'login'; };
+
+/* Activity list for the superadmin. No participant names or phone numbers go in here. */
+const LOG = 'luckydraw-log';
+const readLog = () => { try { return JSON.parse(localStorage.getItem(LOG)) || []; } catch { return []; } };
+const note = (user, text, ev) => { try { localStorage.setItem(LOG, JSON.stringify([{t:Date.now(), user, text, ev:ev?.name, id:ev?.id}, ...readLog()].slice(0, 200))); } catch {} };
+
+/* Stage screens tell the system they are connected */
+const SCREEN = 'luckydraw-screen:';
+const screens = id => Object.keys(localStorage).filter(k => k.startsWith(SCREEN + id + ':') && Date.now() - localStorage.getItem(k) < 9e4).length;
+const ago = t => { const m = Math.round((Date.now() - t) / 6e4), d = Math.round((new Date().setHours(0,0,0,0) - new Date(t).setHours(0,0,0,0)) / DAY); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : d < 1 || m < 720 ? Math.round(m / 60) + ' h ago' : d < 2 ? 'yesterday' : d + ' days ago'; };
 
 const person = (ev, id) => ev.people.find(p => p.id === id);
 const won = (ev, pid) => ev.winners.filter(w => w.prize === pid && !w.void);

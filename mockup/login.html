@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Log in · Lucky draw</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap"><link rel="stylesheet" href="app.css">
+<style>
+body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height:100vh}main{padding:40px clamp(20px,5vw,72px);width:min(560px,100%);align-self:center}main h1{margin-bottom:6px}main>p{margin-bottom:24px}
+#art{position:relative;overflow:hidden;background:#1b1310}#art svg{position:absolute;inset:0;width:100%;height:100%}
+.try{margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}.try p{margin-bottom:12px}
+@media(max-width:820px){body{display:block}#art{height:150px}}
+</style></head><body><main id="m"></main><div id="art"></div>
+<script src="shared.js"></script><script>(()=>{
+const $=s=>document.querySelector(s), go=u=>location.href=u.role==='super'?'superadmin':'events';
+$('#art').innerHTML=artSvg(THEMES.warisan).replace('xMidYMid','xMinYMax');
+function view(){const reg=location.hash==='#register';document.title=(reg?'Register':'Log in')+' · Lucky draw';
+ $('#m').innerHTML=reg?`<h1>Create a free account</h1><p class="mute">Make your own events. Each one gets its own link for the stage screen.</p><form novalidate>
+ <label class="f">Your name<input id="name" autocomplete="off"></label><label class="f">Company or group (optional)<input id="org" autocomplete="off"></label><label class="f">Email<input id="email" type="email" autocomplete="off"></label>
+ <label class="f">Password<input type="password" value="demo-only" readonly></label>
+ <label class="ck"><input type="checkbox" id="ok"><span>I have permission to use the participant list I upload, and I will use it only for my event.</span></label>
+ <p class="err" id="err" role="alert"></p><button class="b p wide">Create account</button></form><p class="mute" style="margin-top:16px">Already have an account? <a href="#login">Log in</a></p><p class="mute" style="margin-top:10px">Demo: the password box is locked, and what you type stays in this browser.</p>`
+ :`<h1>Lucky draw</h1><p class="mute">Log in to manage your events.</p><form novalidate>
+ <label class="f">Email<input id="email" type="email" autocomplete="off"></label><label class="f">Password<input type="password" value="demo-only" readonly></label>
+ <p class="err" id="err" role="alert"></p><button class="b p wide">Log in</button></form><p class="mute" style="margin-top:16px">New here? <a href="#register">Create a free account</a></p>
+ <div class="try"><p class="mute">Demo: pick an account to look around. Passwords are not checked yet.</p><div class="row">${['aisyah','daniel','priya','webimpian'].map(id=>{const u=load().users[id];return u?`<button class="b" type="button" data-id="${id}">${u.role?'Superadmin':esc(u.name)}</button>`:''}).join('')}</div></div>`;
+ $('form').onsubmit=e=>{e.preventDefault();const d=load(),email=$('#email').value.trim().toLowerCase(),old=Object.values(d.users).find(u=>u.email===email),bad=(t,f)=>{$('#err').textContent=t;f&&$(f).focus()};
+  if(reg){const name=$('#name').value.trim();if(!name)return bad('Enter your name.','#name');if(!/^\S+@\S+\.\S+$/.test(email))return bad('Enter a full email, like name@example.com.','#email');if(old)return bad('This email already has an account. Log in instead.','#email');if(!$('#ok').checked)return bad('Tick the box about the participant list to continue.','#ok');
+   const u={id:uid(),name,slug:userSlug(d,$('#org').value.trim()||name),org:$('#org').value.trim(),email,status:'active',joined:Date.now(),seen:Date.now()};if(!change(d=>{d.users[u.id]=u}))return bad('Browser storage is full.');note(u.id,'Registered');logIn(u.id);return go(u)}
+  if(!old)return bad('No account with this email. Check it or create an account.','#email');enter(old)}}
+function enter(u){if(u.status!=='active'){$('#err').textContent='This account is suspended. Contact Webimpian.';return}logIn(u.id);note(u.id,'Logged in');go(u)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)enter(load().users[b.dataset.id])});
+addEventListener('hashchange',view);view();
+})()</script></body></html>

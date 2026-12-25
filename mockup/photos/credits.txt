@@ -1,0 +1,6 @@
+Free photos used in the mockup.
+air-fryer: https://unsplash.com/photos/tdUOpMLDPGo (Unsplash License)
+tv:        https://unsplash.com/photos/kAxq92OhMJM (Unsplash License)
+trophy:    https://unsplash.com/photos/_XTY6lD8jgM (Unsplash License)
+voucher:   https://unsplash.com/photos/ZLTlHeKbh04 (Unsplash License)
+langkawi:  Wikimedia Commons, "Langkawi Sky Bridge (November 2016).jpg", Engin Akyurt (CC0)

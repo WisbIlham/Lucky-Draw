@@ -1,0 +1,175 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lucky draw screen</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Inter:wght@400;600&family=Marcellus&family=Playfair+Display:wght@700&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}html,body{height:100%;margin:0}
+body{color:var(--ink);background:var(--bg);font:16px/1.4 Inter,Arial,sans-serif;overflow:hidden}
+#art,#art svg,#fx{position:fixed;inset:0;width:100%;height:100%}#art{background-size:cover;background-position:center}#fx{pointer-events:none;z-index:3}
+main{position:relative;z-index:2;height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:clamp(14px,3.5vh,40px) clamp(16px,6vw,110px);text-align:center;gap:2vh}
+h1,h2,.t{font-family:var(--font);margin:0;line-height:1.08}
+header h1{font-size:clamp(20px,3.6vmin,44px)}
+#mid{display:flex;flex-direction:column;justify-content:center;gap:2.6vh}
+h2{font-size:clamp(28px,7.5vmin,92px);text-wrap:balance}
+.note{font-size:clamp(14px,2.4vmin,26px);margin:0}
+.pill{align-self:center;background:var(--accent);color:var(--on);padding:.35em 1em;border-radius:99px;font-weight:600;font-size:clamp(14px,2.3vmin,26px)}
+#grid,#prizes{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--g)}#grid>*,#prizes>*{flex:none;width:calc((100% - (var(--c) - 1)*var(--g))/var(--c) - .1px)}
+#grid{--g:clamp(8px,1.6vmin,20px);width:100%;max-width:1400px;margin:auto}
+.cell{background:linear-gradient(135deg,color-mix(in srgb,var(--accent),#fff 45%),var(--accent) 45%,color-mix(in srgb,var(--accent),#000 35%));color:var(--cardInk);border-radius:16px;padding:var(--b);height:var(--h);box-shadow:0 14px 30px #0006}
+.win{height:100%;overflow:hidden;position:relative;border-radius:13px;background:var(--card)}
+.win::after{content:'';position:absolute;inset:6px;border:1px solid color-mix(in srgb,var(--accent),#000 20%);border-radius:9px;pointer-events:none}
+.gold h1{background:linear-gradient(180deg,#ffe9a8,#e9b544 45%,#b9771c 60%,#f7d682);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:clamp(26px,6.4vmin,76px);padding-bottom:.08em}
+.gold h2{color:#fff0a6}
+.wait{height:100%;width:100%;display:grid;place-items:center}.wait svg{height:46%;fill:var(--accent)}
+#logo,#partners{position:fixed;z-index:2;background:#fff;padding:1.4vmin 2vmin;display:none}#logo{top:0;right:4vw;border-radius:0 0 12px 12px}#partners{bottom:0;left:0;border-radius:0 12px 0 0}#logo img,#partners img{display:block;height:7vmin;max-width:26vw;object-fit:contain}
+.strip{will-change:transform}
+.it{height:calc(var(--h) - 2*var(--b));display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 12px}
+.it{background:var(--card)}.it b{font-family:var(--font);white-space:nowrap;line-height:1.15;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.it small{font-size:clamp(13px,2.1vmin,24px);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:0;transition:opacity .5s}
+.done .it small{opacity:1}
+.back{position:absolute;inset:0;background:var(--accent);color:var(--on);display:grid;place-items:center;font:700 calc(var(--h)*.35) var(--font);transition:transform .6s cubic-bezier(.6,0,.2,1)}
+.open .back{transform:translateY(-102%)}
+.head{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2.5vw,40px)}.head>div:last-child{display:flex;flex-direction:column;gap:1vh;align-items:center}.head .pill{align-self:center}
+.head .pic{flex:none;height:15vmin;width:15vmin}.pic{background:#fff;border-radius:14px;padding:1vmin;border:3px solid var(--accent);overflow:hidden}.pic img,.pic svg{width:100%;height:100%;object-fit:contain;display:block}
+#prizes{--g:clamp(8px,1.8vmin,24px);width:100%;max-width:1400px;margin:0 auto}
+.pcard{background:var(--card);color:var(--cardInk);border:4px solid var(--accent);border-radius:16px;padding:1.4vmin;display:flex;flex-direction:column;gap:.6vh;box-shadow:0 14px 30px #0006}.pcard .pic{height:max(56px,var(--p));border:0}.pt{display:flex;flex-direction:column;justify-content:center;gap:.4vh;flex:1}.pcard b{font:700 clamp(14px,2.5vmin,30px)/1.15 var(--font);overflow-wrap:anywhere}.pcard span{font-size:clamp(13px,2vmin,22px)}.small .pcard{flex-direction:row;align-items:center;text-align:left;gap:1.4vmin;padding:1vmin}.small .pic{width:max(40px,var(--p));height:max(40px,var(--p));flex:none;padding:.5vmin}.small .pcard b{margin:0;font-size:clamp(13px,2.1vmin,24px)}.small .pcard div:last-child{display:flex;flex-direction:column}
+.gone .pic{opacity:.35}
+.gold #grid{max-width:80vw}
+#slide{position:fixed;inset:0;z-index:1;display:none;background:var(--bg)}.full #slide{display:block}.full #head,.full #foot,.full #logo,.full #partners{visibility:hidden}#slide img,#inframe img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}#inframe{position:relative;height:64vh;width:80%;margin:auto}
+body.shut{--bg:#16110f!important;--ink:#f4ece6!important;--font:'Playfair Display',Georgia,serif!important;--card:#f4ece6!important;--cardInk:#16110f!important;background:#16110f}#dim{position:fixed;inset:0;z-index:1;overflow:hidden;background:radial-gradient(circle at 50% 48%,color-mix(in srgb,var(--gb),transparent 12%) 0,color-mix(in srgb,var(--gb),#050302f2 68%) 60%,color-mix(in srgb,var(--gb),#030201 86%));opacity:0;visibility:hidden;transition:opacity .8s,visibility .8s}.grand #dim{opacity:1;visibility:visible}
+#dim i{position:absolute;left:50%;top:48%;width:150vmax;height:150vmax;margin:-75vmax;background:repeating-conic-gradient(color-mix(in srgb,var(--ga),transparent 66%) 0 7deg,transparent 10deg 17deg,color-mix(in srgb,var(--ga),transparent 66%) 20deg);-webkit-mask:radial-gradient(circle,#000 0,#000a 18%,#0000 52%);mask:radial-gradient(circle,#000 0,#000a 18%,#0000 52%)}.grand #dim i{animation:turn 80s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}
+body{--ga:var(--u-accent,#f0bd45);--gt:var(--u-ink,#ffc940);--gb:var(--u-bg,#3b2408);--gc:var(--u-card,#fbe7b4)}body.grand{--ink:var(--u-ink,#fff3d6)!important;--accent:var(--ga)!important;--on:#2a1604!important}.grand #mid{gap:2vh}.grand h1{font-size:clamp(18px,3.4vmin,40px)}
+.ghead{display:flex;flex-direction:column;align-items:center;gap:1.4vh}.ghead h2{background:linear-gradient(180deg,color-mix(in srgb,var(--gt),#fff 75%),color-mix(in srgb,var(--gt),#fff 18%) 45%,color-mix(in srgb,var(--gt),#8a4b00 35%) 62%,color-mix(in srgb,var(--gt),#fff 55%));-webkit-background-clip:text;background-clip:text;color:transparent!important;padding-bottom:.06em}.ghead h2{font-size:clamp(30px,9vmin,120px);filter:drop-shadow(0 .05em .06em #0009)}
+.rib{position:relative;display:inline-block;background:linear-gradient(180deg,#c9213d,#8f1026);color:#fff3cf;font:700 clamp(15px,3.1vmin,40px)/1 var(--font);padding:.5em 1.5em;clip-path:polygon(0 0,100% 0,calc(100% - .6em) 50%,100% 100%,0 100%,.6em 50%)}
+.ghead .pic{height:var(--gp,22vmin);width:auto;aspect-ratio:1;border:5px solid var(--ga);border-radius:22px;box-shadow:0 0 0 3px color-mix(in srgb,var(--ga),#000 50%),0 0 9vmin color-mix(in srgb,var(--ga),transparent 40%)}.ghead .pic.none{background:none;border:0;box-shadow:none;padding:0}
+.grand .cell{background:linear-gradient(135deg,color-mix(in srgb,var(--ga),#fff 65%),var(--ga) 35%,color-mix(in srgb,var(--ga),#5a3000 45%) 60%,color-mix(in srgb,var(--ga),#fff 45%));box-shadow:0 0 5vmin color-mix(in srgb,var(--ga),transparent 50%),0 16px 34px #0008}.grand .win{background:linear-gradient(180deg,color-mix(in srgb,var(--gc),#fff 45%),var(--gc));color:var(--u-cardInk,#3b1a10)}.grand .it{background:none}.grand .wait svg{fill:var(--ga)}
+@media(prefers-reduced-motion:reduce){.grand #dim i{animation:none}}
+.pcard.gr{position:relative;background:linear-gradient(165deg,#fff3c0,#f1c04a 70%,#d9952a);color:#3b1a10;border-color:#fff0b3;box-shadow:0 0 5vmin #ffcf5a99,0 14px 30px #0006;overflow:visible}.pcard.gr .rib{align-self:center;font-size:clamp(13px,2vmin,24px);margin:-1.4em 0 .1em;z-index:1}.small .pcard.gr .rib{display:none}
+#board section.gr{background:linear-gradient(165deg,#fff6d0,#f6cf69);color:#3b1a10;border-color:#fff0b3;box-shadow:0 0 4vmin #ffcf5a88}.bh .rib{font-size:.75em;margin-bottom:.35em}
+.pic:has(.ph){padding:0!important}.pic img.ph{object-fit:cover}.head .pic:has(.ph){width:22vmin;height:16vmin}.ghead .pic:has(.ph){aspect-ratio:3/2;height:calc(var(--gp,22vmin)*1.18)}.pcard .pic:has(.ph){border-radius:10px}.bh .pic:has(.ph){width:3.2em;height:2.5em}#board.one .bh .pic:has(.ph){width:8.4em;height:5.8em}
+h2.bt{font-size:clamp(24px,5vmin,60px)}.shut #fx{display:none}.shut h2{color:inherit;font-size:clamp(28px,6vmin,68px)}
+#board{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:1.1em;width:100%;max-width:1500px;margin:0 auto;font-size:var(--f)}
+#board section{background:var(--card);color:var(--cardInk);border:3px solid var(--accent);border-radius:.8em;padding:.9em 1em;box-shadow:0 14px 30px #0006;width:calc((100% - (var(--n) - 1)*1.1em)/var(--n) - .1px);text-align:left}#board section.wide{width:calc((100% - (var(--n) - 1)*1.1em)/var(--n)*2 + 1.1em - .1px)}
+.bh{display:flex;align-items:center;gap:.8em;padding-bottom:.6em;margin-bottom:.6em;border-bottom:2px solid var(--accent)}.bh .pic{width:2.9em;height:2.9em;flex:none;padding:.25em;border-width:2px;border-radius:.6em}.bh h3{margin:0;font:700 1.2em/1.15 var(--font);overflow-wrap:break-word}.bh span{font-size:.8em}
+.bn{display:grid;grid-template-columns:repeat(var(--k),minmax(0,1fr));gap:.4em 1.2em}.bn div{line-height:1.25;overflow-wrap:anywhere}.bn b{font-size:1.1em}.bn small{display:block;font-size:.8em}
+#board.one section{width:min(100%,64em)}#board.one .bh{justify-content:center}#board.one .bh .pic{width:5.5em;height:5.5em}#board.one .bh h3{font-size:1.8em}#board.one .bn{display:flex;flex-wrap:wrap;justify-content:center;text-align:center;gap:.8em 1em}#board.one .bn div{width:calc((100% - (var(--k) - 1)*1em)/var(--k) - .1px)}#board.one .bn b{font-family:var(--font);font-size:1.25em}
+footer{font-size:clamp(13px,2.8vmin,32px);display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap}
+button{font:600 15px Inter,Arial;min-height:44px;padding:0 18px;border-radius:99px;border:2px solid currentColor;background:var(--card);color:var(--cardInk);cursor:pointer}
+:fullscreen button,.preview button{display:none}
+.scrim header,.scrim #mid>h2,.scrim .note,.scrim footer{text-shadow:0 2px 12px #000}
+</style></head><body><div id="art"></div><div id="dim"><i></i></div><div id="slide"></div><div id="logo"></div><div id="partners"></div><canvas id="fx"></canvas>
+<main><header id="head"></header><div id="mid"></div><footer><span id="foot"></span><button id="full">Full screen</button></footer></main>
+<script src="shared.js"></script><script>{
+const q = new URLSearchParams(location.search), preview = q.has('preview'), $ = s => document.querySelector(s);
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+if (preview) document.body.classList.add('preview');
+const sampleAt = +q.get('play') || 1;
+let timers = [], last = '', lookLast = '';
+const later = (f, ms) => timers.push(setTimeout(f, ms));
+$('#full').onclick = () => document.documentElement.requestFullscreen?.().catch(()=>{});
+const lum = h => { const n=parseInt(h.slice(1),16); return (n>>16)*.3+(n>>8&255)*.59+(n&255)*.11; };
+function look(ev, t) {
+  const key = [ev.theme,JSON.stringify(ev.colors||{}),ev.logo.length,(ev.partners||'').length,ev.bgImage.length,ev.name,ev.tagline].join('|'); if (key === lookLast) return; lookLast = key;
+  for (const k of ['bg','card','cardInk','accent','font']) document.body.style.setProperty('--'+k, t[k]);
+  for (const k of ['bg','ink','card','cardInk','accent']) { const c = ev.colors?.[k]; c ? document.body.style.setProperty('--u-'+k, c) : document.body.style.removeProperty('--u-'+k); } // your own colours also reach the grand prize stage
+  document.body.style.setProperty('--ink', ev.bgImage ? '#fff' : t.ink);
+  document.body.style.setProperty('--on', lum(t.accent) > 140 ? '#1a1010' : '#fff');
+  document.body.classList.toggle('scrim', !!ev.bgImage); document.body.classList.toggle('gold', !!t.gold);
+  $('#art').innerHTML = ev.bgImage ? '' : artSvg(t);
+  $('#art').style.backgroundImage = ev.bgImage ? `linear-gradient(#0007,#0007),url("${ev.bgImage}")` : '';
+  $('#head').innerHTML = `<p class="note">${esc(ev.tagline)}</p><h1>${esc(ev.name)}</h1>`;
+  for (const k of ['logo','partners']) { $('#'+k).style.display = ev[k] ? 'block' : 'none'; $('#'+k).innerHTML = ev[k] ? `<img src="${esc(ev[k])}" alt="">` : ''; }
+}
+let confRun = 0, confEnd = 0; // falls for "sec" seconds, then the last pieces drop out
+const confStop = () => { confEnd = 0; };
+function confetti(cols, sec) {
+  if (calm || !sec) return; const me=++confRun, c=$('#fx'), x=c.getContext('2d'); c.width=innerWidth; c.height=innerHeight;
+  const R=Math.random, u=Math.max(.6,c.height/800), ps=Array.from({length:170},()=>({x:R()*c.width,y:-R()*c.height*1.1,v:(150+R()*190)*u,w:(7+R()*9)*u,a:R()*6,s:3+R()*4,k:cols[R()*cols.length|0]}));
+  let was=performance.now(); confEnd=was+sec*1000;
+  (function f(n){ if(me!==confRun) return; const dt=Math.min(.05,Math.max(0,n-was)/1000); was=n; x.clearRect(0,0,c.width,c.height); let on=0;
+    for(const p of ps){ p.y+=p.v*dt; p.a+=p.s*dt; if(p.y>c.height+20){ if(n<confEnd){p.y=-20-R()*60;p.x=R()*c.width}else continue; } else if(p.y<-20&&n>confEnd) continue; on++; x.save();x.translate(p.x+Math.sin(p.a)*18*u,p.y);x.rotate(p.a);x.fillStyle=p.k;x.fillRect(-p.w/2,-p.w/4,p.w,p.w/2);x.restore(); }
+    if(on||n<confEnd) requestAnimationFrame(f); })(was);
+}
+const saysWho = p => (' '+p.name.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ')+' ').includes(' '+p.list.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()+' '); // name already tells who can win
+const heading = (ev,p) => isGrand(p) ? `<div class="ghead"><span class="rib">Grand prize</span><h2>${esc(grandTitle(p))}</h2>${p.list && !saysWho(p) ? `<p class="note">Open to ${esc(p.list)} only</p>` : ''}<div class="pic ${p.img?'':'none'}">${prizePic(p)}</div></div>` : `<div class="head"><div class="pic">${prizePic(p)}</div><div><h2>${esc(p.name)}</h2>` + (p.type==='award' ? `<span class="pill">Special award, chosen by the organiser</span>` : p.list && !saysWho(p) ? `<p class="note">Open to ${esc(p.list)} only</p>` : '') + '</div></div>';
+const WAIT = `<div class="wait"><svg viewBox="-50 -50 100 100">${[0,45,90,135,180,225,270,315].map(a=>`<path transform="rotate(${a})" d="M0-8C-14-20-11-38 0-48 11-38 14-20 0-8z"/>`).join('')}<circle r="6"/></svg></div>`;
+const CELL = `<div class="cell"><div class="win">${WAIT}</div></div>`;
+function frames(ev, p, n) { // same frames before and during the draw
+  const cols = Math.min(n, innerWidth<600 ? (n>5?2:1) : n<=3?n:n===4?2:n<=6?3:n<=8?4:n===9?3:n===10?5:n<=12?4:n===16?4:5), rows=Math.ceil(n/cols);
+  const g = isGrand(p), h = g ? Math.min(innerHeight*.2, innerHeight*.34/rows-8) : Math.min(innerHeight*.26, innerHeight*.46/rows-10), b = g ? 7 : 4;
+  $('#mid').style.setProperty('--gp', rows > 1 ? '14vmin' : '22vmin');
+  $('#mid').innerHTML = heading(ev,p)+`<div id="grid" style="--c:${cols};--h:${h}px;--b:${b}px;${n===1?'max-width:1000px':''}">${CELL.repeat(n)}</div>`;
+  return {ih:h-2*b, w:$('#grid').clientWidth/cols-2*b-40, wins:[...document.querySelectorAll('.win')]};
+}
+function play(ev, t, s) {
+  const p = ev.prizes.find(x=>x.id===s.prize), ids = s.ids.map(i=>person(ev,i)).filter(Boolean), n = ids.length; if (!p||!n) return;
+  const {ih,w,wins} = frames(ev,p,n);
+  const item = x => { const m=mainText(ev,x); return `<div class="it"><b style="font-size:${Math.max(13,Math.min(ih*.5,w/(m.length*.64)))}px">${esc(m)}</b><small style="font-size:${Math.max(11,Math.min(26,ih*.2,w/(subText(ev,x).length*.56||1)))}px">${esc(subText(ev,x))}</small></div>`; };
+  const total=ev.seconds*1000, elapsed=Date.now()-s.at, lead=-elapsed, instant = calm||elapsed>total||p.type==='award';
+  const all = ev.people.filter(x=>!p.list||x.list===p.list), rnd=()=>all[Math.random()*all.length|0];
+  const grand = isGrand(p);
+  const lock = c => { c.classList.add('done'); if (grand && !calm) c.parentElement.animate([{transform:'scale(1)'},{transform:'scale(1.07)',offset:.35},{transform:'scale(1)'}],{duration:900,easing:'ease-out'}); };
+  ids.forEach((x,i) => {
+    const c=wins[i];
+    const stop = stopAt(i,n,ev.seconds)*1000;
+    if (instant) { c.innerHTML=item(x); c.classList.add('done'); }
+    else if (ev.effect==='reel') {
+      const k=reelItems(stop/1000); c.innerHTML=`<div class="strip">${Array.from({length:k},(_,j)=>j?item(rnd()):`<div class="it">${WAIT}</div>`).join('')}${item(x)}</div>`;
+      c.firstChild.animate([{transform:'translateY(0)'},{transform:`translateY(${-k*ih}px)`}],{duration:stop,delay:lead,easing:`cubic-bezier(${EASE})`,fill:'both'}); later(()=>lock(c),stop+lead);
+    } else if (ev.effect==='shuffle') {
+      let iv; later(()=>{iv=setInterval(()=>c.innerHTML=item(rnd()),70);timers.push(iv)},lead); later(()=>{clearInterval(iv);c.innerHTML=item(x);lock(c)},stop+lead);
+    } else { c.innerHTML=item(x)+`<div class="back">${i+1}</div>`; later(()=>{c.classList.add('open');lock(c)},stop-500+lead); }
+  });
+  const fin=()=>{ const cs = ev.confetti ?? 12; confetti(grand ? ['#ffd663','#fff3c0','#e9ac33','#c9213d','#ffffff'] : [t.accent,t.card,'#ff6b5e','#4cc38a'], grand && cs ? Math.max(25, cs) : cs); };
+  if (!instant) later(fin,total+lead);
+  else if (elapsed<total) fin();
+}
+function showBoard(ev, s) { // every prize with its winners; makes text smaller to fit, then uses pages
+  const parts = [];
+  for (const p of ev.prizes) { if (s.prizes && !s.prizes.includes(p.id)) continue;
+    const w = won(ev, p.id).map(x => person(ev, x.person)).filter(Boolean); for (let i = 0; i < w.length; i += 20) parts.push({p, w: w.slice(i, i + 20)}); }
+  if (!parts.length) { $('#mid').innerHTML = '<h2>Winners</h2><p class="note">No winners yet</p>'; return; }
+  const base = Math.max(13, Math.min(innerWidth * .017, innerHeight * .03)), narrow = innerWidth < 700;
+  const draw = (list, foot) => { const one = list.length === 1, n = narrow ? 1 : one ? 1 : list.length === 2 ? 2 : list.some(x => x.w.length > 6) || list.length === 4 ? 4 : 3;
+    $('#mid').innerHTML = `<h2 class="bt">Winners</h2><div id="board" class="${one ? 'one' : ''}" style="--n:${n};--f:${base * (one ? 1.35 : 1.15)}px">${list.map(({p, w}) => { const wide = !narrow && !one && n === 4 && (w.length > 4 || list.length <= 4); return `<section class="${wide ? 'wide' : ''} ${isGrand(p) ? 'gr' : ''}"><div class="bh"><div class="pic">${prizePic(p)}</div><div>${isGrand(p) ? '<span class="rib">Grand prize</span>' : ''}<h3>${esc(isGrand(p) ? grandTitle(p) : p.name)}</h3>${p.type === 'award' ? '<span>Special award, chosen by the organiser</span>' : ''}</div></div><div class="bn" style="--k:${narrow ? 1 : one ? (w.length < 4 ? w.length : w.length === 4 ? 2 : [5, 6, 9].includes(w.length) ? 3 : [7, 8, 11, 12].includes(w.length) ? 4 : 5) : wide && w.length > 1 ? 2 : 1}">${w.map(o => `<div><b>${esc(mainText(ev, o))}</b><small>${esc(subText(ev, o))}</small></div>`).join('')}</div></section>`; }).join('')}</div>${foot ? `<p class="note">${foot}</p>` : ''}`;
+    const b = $('#board'), m = $('#mid'); let f = parseFloat(b.style.getPropertyValue('--f'));
+    const over = () => [...m.children].reduce((a, c) => a + c.offsetHeight, 0) + (m.children.length - 1) * innerHeight * .026 > m.clientHeight;
+    while (over() && f > base * .72) { f *= .95; b.style.setProperty('--f', f + 'px'); } return !over(); };
+  if (draw(parts)) return;
+  const pages = []; let cur = []; for (const x of parts) { if (cur.length && !draw([...cur, x], '1 / 1')) { pages.push(cur); cur = []; } cur.push(x); } pages.push(cur);
+  let i = 0; const go = () => draw(pages[i], pages.length > 1 ? `${i + 1} / ${pages.length}` : ''); go();
+  if (pages.length > 1) timers.push(setInterval(() => { i = (i + 1) % pages.length; go(); }, 10000));
+}
+function showSlides(ev, i) {
+  const ids = ev.welcome.slides, full = ev.welcome.fit !== 'frame', sec = ev.welcome.sec ?? 8;
+  $('#mid').innerHTML = full ? '' : '<div id="inframe"></div>';
+  const box = full ? $('#slide') : $('#inframe');
+  const show = async n => { const u = await slideUrl(ids[n % ids.length]); if (!box.isConnected || (full && !document.body.classList.contains('full'))) return;
+    const im = new Image(); im.alt = ''; im.src = u; await im.decode().catch(()=>{}); if (!box.isConnected || (full && !document.body.classList.contains('full'))) return;
+    const old = [...box.children]; box.append(im); if (!calm) im.animate([{opacity:0},{opacity:1}], 700); setTimeout(() => old.forEach(o => o.remove()), 700); };
+  show(i); if (sec && ids.length > 1) timers.push(setInterval(() => show(++i), sec * 1000));
+}
+function render(force) {
+  const shut = !preview && !isOpen(); document.body.classList.toggle('shut', shut);
+  if (shut) { if (last !== 'shut') { last = 'shut'; lookLast = ''; timers.forEach(clearTimeout); timers = []; document.body.classList.remove('full','grand'); $('#slide').replaceChildren(); $('#art').innerHTML = ''; $('#art').style.backgroundImage = ''; $('#head').innerHTML = $('#foot').textContent = ''; for (const k of ['logo','partners']) { $('#'+k).innerHTML = ''; $('#'+k).style.display = 'none'; }
+    $('#mid').innerHTML = '<h2>This page is closed</h2><p class="note">Please wait for the organiser to open it.</p>'; } return; }
+  let ev; if (!preview) try { ev=JSON.parse(liveRaw()); } catch {}
+  if (!ev) { const db=load(); ev=db.events[q.get('e')]||db.events[db.cur]; }
+  if (preview && q.has('sample')) { // example winners for the Display page, never saved
+    const big = q.has('grand');
+    ev.prizes = [{...(ev.prizes.find(x=>x.type==='draw'&&isGrand(x)===big)||{name:big?'Grand prize: Sample':'Sample prize',qty:3,batch:3}), id:'sample', type:'draw', list:'', grand:big}];
+    if (ev.people.length<3) ev.people = ['Aiman Rahman','Mei Yee Wong','Kavitha Nair'].map((n,i)=>({id:'x'+i,list:'',d:Object.fromEntries(ev.fields.map(f=>[f, ev.show[f]==='main'?n:/phone|tel|ic/i.test(f)?'012-555 100'+i:f+' '+(i+1)]))}));
+    ev.ended = 0; ev.stage = {view:'draw', prize:'sample', ids:ev.people.slice(0,big?1:3).map(x=>x.id), at:sampleAt}; }
+  const t=themeOf(ev), s=preview&&q.has('welcome')?{view:q.get('welcome')==='end'?'end':'idle',slide:ev.stage.slide}:ev.ended&&['idle','ready'].includes(ev.stage.view)?{view:'end'}:ev.stage; look(ev,t);
+  $('#foot').textContent = [ev.when,ev.where].filter(Boolean).join('  ·  ');
+  const key=JSON.stringify([ev.id,s,s.view==='end'?ev.end:0,s.view==='idle'?[ev.winners.length,ev.welcome]:0,ev.show,ev.mask,ev.effect,s.view==='board'?[ev.winners,ev.prizes]:0,s.view==='ready'||s.view==='prizes'||s.view==='idle'?ev.prizes:0,s.view==='prizes'?ev.winners:0]); if(key===last&&!force) return; last=key;
+  timers.forEach(clearTimeout); timers=[]; confStop(); const slides=s.view==='idle'&&hasSlides(ev); document.body.classList.toggle('full',slides&&ev.welcome.fit!=='frame'); $('#slide').replaceChildren(); const p=ev.prizes.find(x=>x.id===s.prize); document.body.classList.toggle('grand', !!p && isGrand(p) && ['draw','ready'].includes(s.view));
+  if (s.view==='draw') play(ev,t,s);
+  else if (s.view==='ready'&&p) { const n=Math.min(p.batch,left(ev,p)); n ? frames(ev,p,n) : $('#mid').innerHTML=heading(ev,p); }
+  else if (s.view==='board') showBoard(ev, s);
+  else if (s.view==='prizes'&&ev.prizes.length) { const n=ev.prizes.length, rows=n<=5?1:n<=12?2:n<=15?3:Math.ceil(n/5), c=innerWidth<600?2:Math.ceil(n/rows), r=Math.ceil(n/c);
+    $('#mid').innerHTML=`<h2 style="font-size:clamp(26px,5vmin,60px)">Prizes</h2><div id="prizes" class="${r>2?'small':''}" style="--c:${c};--p:${r>2?Math.min(11,46/r-3):Math.min(26,50/r-10)}vh">${ev.prizes.map(p=>`<div class="pcard ${left(ev,p)?'':'gone'} ${isGrand(p)?'gr':''}">${isGrand(p)?'<span class="rib">Grand prize</span>':''}<div class="pic">${prizePic(p)}</div><div class="pt"><b>${esc(isGrand(p)&&r<=2?grandTitle(p):p.name)}</b>${left(ev,p)?'':'<span>All given out</span>'}</div></div>`).join('')}</div>`; }
+  else if (s.view==='end') $('#mid').innerHTML=`<h2>${esc(ev.end?.title||END[0])}</h2><p class="note" style="white-space:pre-line">${esc(ev.end?.line||END[1])}</p>`;
+  else if (slides) showSlides(ev, s.slide||0);
+  else { const w=ev.welcome||{}; $('#mid').innerHTML=`<h2>${esc(w.title||autoTitle(ev))}</h2><p class="note" style="white-space:pre-line">${esc(w.line||autoLine(ev))}</p>`; }
+}
+addEventListener('storage',e=>{ if (preview || !e.key || e.key===LIVE || e.key===OPEN) render(); }); let rz; addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>render(true),150)}); render();
+}</script></body></html>

@@ -38,6 +38,7 @@ h2{font-size:clamp(28px,7.5vmin,92px);text-wrap:balance}
 .open .back{transform:translateY(-102%)}
 .head{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2.5vw,40px)}.head>div:last-child{display:flex;flex-direction:column;gap:1vh;align-items:center}.head .pill{align-self:center}
 .head h2{font-size:clamp(28px,8.6vmin,104px)}.head h2,header h1{text-shadow:0 .04em .12em #0005}.light h1,.light h2,.plain h1,.plain h2,.gold h1{text-shadow:none!important}.head .pic{flex:none;height:calc(var(--gp,22vmin)*.95);width:calc(var(--gp,22vmin)*.95);transform:rotate(-3deg);box-shadow:0 0 0 .5vmin #fff3,0 1.4vmin 3vmin #0008}.pic{background:#fff;border-radius:14px;padding:1vmin;border:3px solid var(--accent);overflow:hidden}.pic img,.pic svg{width:100%;height:100%;object-fit:contain;display:block}
+#qrs{display:flex;justify-content:center;gap:clamp(16px,5vw,90px);flex-wrap:wrap}#qrs section{background:#fff;color:#15110f;border-radius:clamp(10px,2vmin,24px);padding:clamp(10px,1.8vmin,24px);width:min(46vh,40vw,560px)}#qrs svg{display:block;width:100%}#qrs b{display:block;font:700 clamp(18px,3.8vmin,46px)/1.15 var(--font)}#qrs span{display:block;font-size:clamp(14px,2.3vmin,28px);margin-top:.3em}@media(max-width:600px){#qrs section{width:min(70vw,34vh)}}
 #prizes{--g:clamp(8px,1.8vmin,24px);width:100%;max-width:1400px;margin:0 auto}
 .pcard{background:var(--card);color:var(--cardInk);border:4px solid var(--accent);border-radius:16px;padding:1.4vmin;display:flex;flex-direction:column;gap:.6vh;box-shadow:0 14px 30px #0006}.pcard .pic{height:max(56px,var(--p));border:0}.pt{display:flex;flex-direction:column;justify-content:center;gap:.4vh;flex:1}.pcard b{font:700 clamp(14px,2.5vmin,30px)/1.15 var(--font);overflow-wrap:anywhere}.pcard span{font-size:clamp(13px,2vmin,22px)}.small .pcard{flex-direction:row;align-items:center;text-align:left;gap:1.4vmin;padding:1vmin}.small .pic{width:max(40px,var(--p));height:max(40px,var(--p));flex:none;padding:.5vmin}.small .pcard b{margin:0;font-size:clamp(13px,2.1vmin,24px)}.small .pcard div:last-child{display:flex;flex-direction:column}
 .gone .pic{opacity:.35}
@@ -66,7 +67,7 @@ button{font:600 15px Inter,Arial;min-height:44px;padding:0 18px;border-radius:99
 .scrim header,.scrim #mid>h2,.scrim .note,.scrim footer{text-shadow:0 2px 12px #000}
 </style></head><body><div id="art"></div><div id="glow"><i class="bm"></i><i class="bm r"></i></div><div id="dim"><i></i></div><div id="slide"></div><div id="logo"></div><div id="partners"></div><canvas id="fx"></canvas>
 <main><header id="head"></header><div id="mid"></div><footer><span id="foot"></span><button id="full">Full screen</button></footer></main>
-<script src="shared.js"></script><script>{
+<script src="qrcode.js"></script><script src="shared.js"></script><script>{
 const q = new URLSearchParams(location.search), preview = q.has('preview'), $ = s => document.querySelector(s);
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 if (preview) document.body.classList.add('preview'); if (q.has('watch')) document.body.classList.add('watch');
@@ -189,20 +190,22 @@ function render(force) {
     ev.prizes = [{...(ev.prizes.find(x=>x.type==='draw'&&isGrand(x)===big)||{name:big?'Grand prize: Sample':'Sample prize',qty:3,batch:3}), id:'sample', type:'draw', list:'', grand:big}];
     if (ev.people.length<3) ev.people = ['Aiman Rahman','Mei Yee Wong','Kavitha Nair'].map((n,i)=>({id:'x'+i,list:'',d:Object.fromEntries(ev.fields.map(f=>[f, ev.show[f]==='main'?n:/phone|tel|ic/i.test(f)?'012-555 100'+i:f+' '+(i+1)]))}));
     ev.ended = 0; ev.stage = {view:'draw', prize:'sample', ids:ev.people.slice(0,big?1:3).map(x=>x.id), at:sampleAt}; }
+  const Q=joins(found||ev).filter(j=>j.on&&!ev.ended);
   const t=themeOf(ev), s=preview&&q.has('welcome')?{view:q.get('welcome')==='end'?'end':'idle',slide:ev.stage.slide}:ev.ended&&['idle','ready'].includes(ev.stage.view)?{view:'end'}:ev.stage; look(ev,t);
   $('#foot').textContent = [ev.when,ev.where].filter(Boolean).join('  ·  ');
-  const key=JSON.stringify([ev.id,s,s.view==='end'?ev.end:0,s.view==='idle'?[ev.winners.length,ev.welcome]:0,ev.show,ev.mask,ev.effect,ev.layout,ev.picSize,ev.perRow,s.view==='board'?[ev.winners,ev.prizes]:0,s.view==='ready'||s.view==='prizes'||s.view==='idle'?ev.prizes:0,s.view==='prizes'?ev.winners:0]); if(key===last&&!force) return; last=key;
+  const key=JSON.stringify([ev.id,s,s.view==='end'?ev.end:0,s.view==='idle'?[ev.winners.length,ev.welcome]:0,ev.show,ev.mask,ev.effect,ev.layout,ev.picSize,ev.perRow,s.view==='board'?[ev.winners,ev.prizes]:0,s.view==='ready'||s.view==='prizes'||s.view==='idle'?ev.prizes:0,s.view==='prizes'?ev.winners:0,s.view==='join'?[Q,Q.map(j=>joined(found||ev,j))]:0]); if(key===last&&!force) return; last=key;
   timers.forEach(clearTimeout); timers=[]; confStop(); const slides=s.view==='idle'&&hasSlides(ev); document.body.classList.toggle('full',slides&&ev.welcome.fit!=='frame'); $('#slide').replaceChildren(); const p=ev.prizes.find(x=>x.id===s.prize); document.body.classList.toggle('grand', !!p && isGrand(p) && ['draw','ready'].includes(s.view));
   if (s.view==='draw') play(ev,t,s);
   else if (s.view==='ready'&&p) { const n=Math.min(p.batch,left(ev,p)); n ? frames(ev,p,n) : $('#mid').innerHTML=heading(ev,p); }
   else if (s.view==='board') showBoard(ev, s);
   else if (s.view==='prizes'&&ev.prizes.length) { const n=ev.prizes.length, rows=n<=5?1:n<=12?2:n<=15?3:Math.ceil(n/5), c=innerWidth<600?2:Math.ceil(n/rows), r=Math.ceil(n/c);
     $('#mid').innerHTML=`<h2 style="font-size:clamp(26px,5vmin,60px)">Prizes</h2><div id="prizes" class="${r>2?'small':''}" style="--c:${c};--p:${r>2?Math.min(11,46/r-3):Math.min(26,50/r-10)}vh">${ev.prizes.map(p=>`<div class="pcard ${left(ev,p)?'':'gone'} ${isGrand(p)?'gr':''}">${isGrand(p)?'<span class="rib">Grand prize</span>':''}<div class="pic">${prizePic(p)}</div><div class="pt"><b>${esc(isGrand(p)&&r<=2?grandTitle(p):p.name)}</b>${left(ev,p)?'':'<span>All given out</span>'}</div></div>`).join('')}</div>`; }
+  else if (s.view==='join') $('#mid').innerHTML = Q.length ? `<h2 style="font-size:clamp(26px,5.5vmin,66px)">Scan to join the lucky draw</h2><div id="qrs">${Q.map(j=>`<section>${qrSvg(joinUrl(found||ev,j),'QR code for '+j.list)}<b>${esc(j.list)}</b><span>${j.mode==='check'?'Have your '+esc(j.field)+' ready':'Enter your name and phone'}</span><span>${joined(found||ev,j).toLocaleString()} joined</span></section>`).join('')}</div>` : '<h2>Joining is closed</h2><p class="note">The draw starts soon</p>';
   else if (s.view==='end') $('#mid').innerHTML=`<h2>${esc(ev.end?.title||END[0])}</h2><p class="note" style="white-space:pre-line">${esc(ev.end?.line||END[1])}</p>`;
   else if (slides) showSlides(ev, s.slide||0);
   else { const w=ev.welcome||{}; $('#mid').innerHTML=`<h2>${esc(w.title||autoTitle(ev))}</h2><p class="note" style="white-space:pre-line">${esc(w.line||autoLine(ev))}</p>`; }
 }
-addEventListener('storage',e=>{ if (!e.key || e.key===KEY || (!preview && (e.key===LIVE+evId || e.key===OPEN+evId))) render(); });
+addEventListener('storage',e=>{ if (!e.key || e.key===KEY || (!preview && (e.key===LIVE+evId || e.key===OPEN+evId || e.key===INBOX+evId))) render(); });
 if (!preview && !q.has('watch')) { // tell the system this stage screen is on
   const id = uid(), beat = () => { try { evId && localStorage.setItem(SCREEN+evId+':'+id, Date.now()); } catch {} };
   setTimeout(beat); setInterval(beat, 15000); addEventListener('pagehide', () => localStorage.removeItem(SCREEN+evId+':'+id)); addEventListener('pageshow', e => e.persisted && beat()); } let rz; addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>render(true),150)}); render();

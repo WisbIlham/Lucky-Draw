@@ -169,7 +169,8 @@ const won = (ev, pid) => ev.winners.filter(w => w.prize === pid && !w.void);
 const left = (ev, p) => Math.max(0, p.qty - won(ev, p.id).length);
 function pool(ev, p) {
   const out = new Set(ev.winners.filter(w => w.prize === p.id || (ev.once && !w.void && w.type === 'draw')).map(w => w.person));
-  return ev.people.filter(x => (!p.list || x.list === p.list) && !out.has(x.id));
+  const only = new Set(joins(ev).filter(j => j.mode === 'check' && j.only).map(j => j.list)); // lists where only checked-in people can win
+  return ev.people.filter(x => (!p.list || x.list === p.list) && !out.has(x.id) && (!only.has(x.list) || x.in));
 }
 function drawFrom(list, n) {
   const a = list.slice(), r = [];
@@ -283,3 +284,22 @@ async function tuneBuffer(kind, rate) { // the last notes ring over into the sta
   for (let i = 0; i < len; i++) { r[i] = d[i] + (len + i < d.length ? d[len + i] : 0); sq += r[i] ** 2; pk = Math.max(pk, Math.abs(r[i])); }
   const g = Math.min(.1 / Math.sqrt(sq / len), .9 / pk); for (let i = 0; i < len; i++) r[i] *= g; return b;
 }
+
+/* Join by QR. One QR for each list: 'check' = must match the uploaded list, 'open' = anyone can join.
+   Guests write to an inbox, and the admin page moves them into the event, so two tabs never overwrite each other. */
+const INBOX = KEY + '-join:'; // + event id
+const nameField = ev => ev.fields.find(f => /name|nama/i.test(f)) || ev.fields[0] || 'Name', phoneField = ev => ev.fields.find(f => /phone|tel|mobile/i.test(f)) || 'Phone', numField = ev => ev.fields.find(f => /ticket|tiket|staff no|no\. ?staff|number/i.test(f)) || ev.fields[0] || 'Ticket No';
+const CAPS = ['Participant','Guest','VIP','Speaker','Sponsor','Media']; // "Attending as" choices, the organiser can change them
+const posField = ev => ev.fields.find(f => /position|jawatan|job title/i.test(f)) || 'Position (jawatan)', capField = ev => ev.fields.find(f => /attending as|kapasiti|capacity/i.test(f)) || 'Attending as (kapasiti)';
+// The questions on an open form. Name and phone are always asked. The question text is also the column name in the list.
+const formOf = (ev, j) => j.form || {title:'', line:'', qs:[{id:'pos', label:posField(ev), type:'text', req:true}, {id:'cap', label:capField(ev), type:'pick', opts:j.caps?.length ? j.caps : CAPS, req:true}, ...(j.ask || []).filter(f => ev.fields.includes(f) && ![posField(ev), capField(ev)].includes(f)).map((f, i) => ({id:'a' + i, label:f, type:'text', req:true}))]};
+const formTitle = (ev, j) => formOf(ev, j).title || (j.mode === 'check' ? j.list + ' check-in' : 'Join the lucky draw'), formLine = (ev, j) => formOf(ev, j).line || (j.mode === 'check' ? 'Type it the same way as on your pass or ticket.' : 'Fill this in once. Each phone number gets one entry.');
+const splitOf = (ev, j) => formOf(ev, j).qs.find(x => x.type === 'pick' && x.id === (j.split === true ? 'cap' : j.split));
+// With split on, each choice becomes its own list. A list that needs checking (staff) can never be joined this way.
+const joinList = (ev, j, cap) => j.split && cap && !joins(ev).some(x => x.mode === 'check' && plain(x.list) === plain(cap)) && !ev.people.some(p => !p.qr && plain(p.list) === plain(cap)) ? cap : j.list;
+const joins = ev => ev.join || [...(ev.people.length ? [{id:'staff', list:ev.people.find(p => !p.qr)?.list || 'Staff', mode:'check', field:numField(ev), on:true, only:false}] : []), {id:'participants', list:'Participants', mode:'open', ask:[], on:true}];
+const inbox = id => { try { return JSON.parse(localStorage.getItem(INBOX + id)) || []; } catch { return []; } };
+const joinUrl = (ev, j) => new URL('join.html?e=' + eventPath(ev) + '&q=' + j.id, HERE).href;
+const joined = (ev, j) => (j.mode === 'check' ? ev.people.filter(p => p.list === j.list && p.in) : ev.people.filter(p => p.qr === j.id)).length + inbox(ev.id).filter(x => x.q === j.id && !(x.person && ev.people.find(p => p.id === x.person)?.in)).length;
+const plain = s => String(s ?? '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, ''), phoneKey = s => String(s ?? '').replace(/\D/g, '').replace(/^60/, '0');
+const qrSvg = (text, label) => { const q = qrcode(0, 'M'); q.addData(text); q.make(); const n = q.getModuleCount(); let d = ''; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) d += `M${x + 4} ${y + 4}h1v1h-1z`; return `<svg viewBox="0 0 ${n + 8} ${n + 8}" role="img" aria-label="${esc(label)}" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#000"/></svg>`; };

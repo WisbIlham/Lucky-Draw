@@ -17,8 +17,3 @@ GitHub Pages serves the `main` branch. Every push to `main` updates the site.
 - Data stays in the browser. Admin and the public screen must be open in the same browser on the same computer.
 - There is no login and no server yet.
 - Photo sources are in `mockup/photos/credits.txt`.
-
-## License
-
-The code is under the MIT License, Copyright (c) 2026 Webimpian Sdn Bhd. See `LICENSE`.
-The photos in `mockup/photos/` are not covered by it. They keep their own licenses, listed in `mockup/photos/credits.txt`.

@@ -171,8 +171,12 @@ function showSlides(ev, i) {
     const old = [...box.children]; box.append(im); if (!calm) im.animate([{opacity:0},{opacity:1}], 700); setTimeout(() => old.forEach(o => o.remove()), 700); };
   show(i); if (sec && ids.length > 1) timers.push(setInterval(() => show(++i), sec * 1000));
 }
-let demo = null; // homepage example: made up here, nothing is read or saved
-if (preview && THEMES[q.get('demo')]) { demo = addPhotos(sampleEvent()); demo.theme = q.get('demo'); demo.seconds = 4; demo.confetti = 6; demo.people = drawFrom(demo.people, demo.people.length); }
+let demo = null; // homepage example: the homepage sends the event, nothing is read or saved
+if (preview && THEMES[q.get('demo')]) {
+  demo = addPhotos(sampleEvent()); demo.theme = q.get('demo');
+  addEventListener('message', e => { if (e.source !== parent || e.origin !== location.origin || !e.data?.demo) return; demo = e.data.demo; render(); });
+  addEventListener('load', () => parent.postMessage('stage-ready', location.origin));
+}
 function render(force) {
   const all = demo ? null : load(), found = demo ? structuredClone(demo) : wanted && findEvent(all, wanted); evId = found?.id || '';
   const shut = !preview && (!found || !isOpen(evId) || !liveRaw(evId) || all.users[found.owner]?.status !== 'active' || !!all.blocked?.[evId]); document.body.classList.toggle('shut', shut);

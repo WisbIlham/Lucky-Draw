@@ -7,82 +7,165 @@
 <title>Siapa Bertuah · Free lucky draw for any event</title>
 <link rel="icon" type="image/svg+xml" href="mockup/logo.svg">
 <meta name="description" content="Free lucky draw for any event. Upload your list, add prizes and draw winners live on the big screen.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..600&family=Playfair+Display:wght@700&family=Marcellus&family=Baloo+2:wght@700&family=Space+Grotesk:wght@700&display=swap">
 <style>
-:root{--ink:#15110f;--mute:#5d5753;--line:#dedad6;--soft:#f5f3f1;--red:#c81e3a;--deep:#2b0a14}
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}body{margin:0;font:17px/1.55 Inter,Arial,sans-serif;color:var(--ink);background:#fff}
-h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;line-height:1.08;margin:0;text-wrap:balance}h2{font-size:clamp(28px,3.4vw,42px)}h3{font-size:21px}p{margin:0}
-.in{width:min(1240px,100% - 40px);margin:auto}
-.b{font:600 16px Inter,Arial;min-height:48px;padding:0 20px;border-radius:8px;border:1px solid #bbb3ae;background:#fff;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap}.b:hover{background:var(--soft)}.b.p{background:var(--red);border-color:var(--red);color:#fff}.b.p:hover{background:#a81730}.b.g{background:none;border-color:#8a5a67;color:#fff}.b.g:hover{background:#431624}
-:focus-visible{outline:3px solid #ff9db0;outline-offset:3px}
-#top{background:var(--deep);color:#fff;padding-bottom:clamp(36px,5vw,72px)}
-header{display:flex;align-items:center;gap:12px;padding:18px 0}header strong{font:700 24px 'Space Grotesk',Arial;margin-right:auto}
-.hero{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.5fr);gap:clamp(28px,4vw,60px);align-items:center;padding-top:clamp(20px,3.5vw,52px)}
-h1{font-size:clamp(38px,4.7vw,62px)}.hero p{color:#ecd5da;font-size:19px;margin:20px 0 28px;max-width:34ch}
-#stage{aspect-ratio:16/9;position:relative;overflow:hidden;border-radius:12px;background:#4a0d1c;box-shadow:0 0 0 8px #120409,0 0 0 9px #6b3644,0 30px 60px #0008}#stage iframe{width:1280px;height:720px;border:0;position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}
-.ctl{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:26px}.ctl span{color:#d8b6be;font-size:15px}
-section{padding-block:clamp(48px,6.5vw,92px)}section h2+p{color:var(--mute);margin-top:12px;max-width:60ch}
-.steps{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px)}.steps svg{display:block;width:100%;background:var(--soft);border-radius:12px;margin-bottom:20px}.steps p{color:var(--mute);margin-top:8px}
-#looks{background:var(--soft)}.th{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,46%),1fr));gap:16px;margin-top:34px}.th button{font:600 16px Inter,Arial;color:var(--ink);text-align:left;padding:0;border:0;background:none;cursor:pointer}.th svg{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;margin-bottom:10px;transition:transform .2s}.th button:hover svg{transform:translateY(-3px)}.th .own{border:2px dashed #b9b2ae;border-radius:10px;aspect-ratio:16/9;display:grid;place-items:center;text-align:center;padding:14px;color:var(--mute);font-size:16px}
-.fair{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(28px,6vw,90px)}dl{margin:0}dt{font:700 20px/1.2 'Space Grotesk',Arial}dd{margin:6px 0 0;color:var(--mute)}dl div{padding:20px 0;border-top:1px solid var(--line)}dl div:first-child{border:0;padding-top:0}
-details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}summary{font-weight:600;font-size:18px;padding:18px 0;cursor:pointer}details p{color:var(--mute);padding-bottom:20px;max-width:68ch}.faq{margin-top:28px}
-#end{background:var(--red);color:#fff}#end .in{display:flex;justify-content:space-between;align-items:center;gap:26px;flex-wrap:wrap}#end .b{border-color:#fff}
-footer{background:var(--deep);color:#d8b6be;font-size:15px;padding:26px 0}footer .in{display:flex;justify-content:space-between;gap:12px 30px;flex-wrap:wrap}
-@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.hero p{max-width:none}.fair{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){.steps{grid-template-columns:minmax(0,1fr)}header .p{display:none}#stage{box-shadow:0 0 0 5px #120409,0 0 0 6px #6b3644}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.th svg{transition:none}}
+:root{--ink:#1d1416;--text2:#5f5254;--line:#1d141617;--soft:#f6f3f3;--red:#c81e3a;--deep:#2b0a14;--on:#f8ecee;--on2:#d3b3ba;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}body{margin:0;font:400 16px/24px 'Instrument Sans',Arial,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3,p,dl,dd,ol{margin:0;padding:0}h1,h2{font-weight:600;font-stretch:84%;letter-spacing:-.02em;text-wrap:balance}h2{font-size:clamp(32px,3.6vw,44px);line-height:1.08}h3{font-size:20px;line-height:28px;font-weight:600}
+.in{width:min(1280px,100% - 48px);margin:auto}
+button,input,select{font:inherit;color:inherit}
+.b{font-weight:600;height:48px;padding:0 20px;border-radius:8px;border:0;background:var(--on);color:var(--deep);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap;transition:background-color .15s var(--ease),transform .15s var(--ease)}.b:hover{background:#fff}.b:active{transform:scale(.98)}
+.b.red{background:var(--red);color:#fff}.b.red:hover{background:#ad1730}.b.sm{height:40px;padding:0 16px;font-size:15px}
+:focus-visible{outline:3px solid #f08aa0;outline-offset:2px}
+
+#top{background:var(--deep);color:var(--on);padding-bottom:64px}
+header{display:flex;align-items:center;gap:24px;height:80px}header strong{font-size:20px;font-weight:600;margin-right:auto;display:flex;align-items:center;gap:8px}
+header a:not(.b){color:var(--on2);text-decoration:none;font-size:15px;padding:8px 0}header a:not(.b):hover{color:#fff}
+.lead{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:24px 64px;align-items:end;padding:40px 0 48px}
+h1{font-size:clamp(40px,6vw,76px);line-height:1.02;letter-spacing:-.03em}.lead p{color:var(--on2);font-size:18px;line-height:28px;margin-bottom:20px}
+
+.demo{display:grid;grid-template-columns:minmax(0,1fr) 312px;border-radius:12px;overflow:hidden;background:#120409}
+#stage{min-height:100%;aspect-ratio:16/9;max-width:100%;position:relative;overflow:hidden}#stage iframe{width:1280px;height:720px;border:0;position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;opacity:0;transition:opacity .4s var(--ease)}#stage.on iframe{opacity:1}
+.desk{background:#fff;color:var(--ink);padding:16px;display:flex;flex-direction:column;gap:12px}
+.desk>p{font-size:14px;line-height:20px;color:var(--text2)}
+#prizes{display:grid;gap:4px;margin:0 -8px;flex:1;grid-auto-rows:minmax(48px,64px)}#prizes button{display:grid;grid-template-columns:56px 1fr;gap:0 12px;align-content:center;align-items:center;text-align:left;border:0;background:none;border-radius:8px;padding:6px 8px;cursor:pointer;transition:background-color .15s var(--ease)}#prizes button:hover{background:var(--soft)}#prizes [aria-pressed=true]{background:#fbe9ec}#prizes img{width:56px;height:40px;object-fit:cover;border-radius:4px;grid-row:1/3}#prizes b{font-weight:600;font-size:15px;line-height:20px}#prizes small{font-size:13px;line-height:16px;color:var(--text2)}#prizes :disabled{cursor:default}#prizes .gone img{opacity:.4}
+.line{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:15px;white-space:nowrap}
+.seg{display:flex;border-radius:8px;background:var(--soft);padding:4px}.seg button{border:0;background:none;width:36px;height:32px;border-radius:4px;cursor:pointer;font-variant-numeric:tabular-nums}.seg [aria-pressed=true]{background:#fff;font-weight:600;box-shadow:0 1px 2px #0002}.seg :disabled{color:#a79c9e;cursor:default}
+#snd{border:0;background:none;padding:0;height:40px;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600}#snd svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}#snd[aria-pressed=false]{color:var(--text2)}#snd[aria-pressed=false] .w,#snd[aria-pressed=true] .x{display:none}
+#draw{margin-top:auto;height:52px;font-size:17px}#draw:disabled{background:#e9dfe1;color:#7a6a6d;cursor:default}
+
+section{padding:96px 0}section h2+p{color:var(--text2);font-size:18px;line-height:28px;margin-top:12px;max-width:56ch}
+#how{padding-bottom:64px}.steps{list-style:none;margin-top:48px}.steps li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 64px;padding:32px 0;border-top:1px solid var(--line)}.steps p{color:var(--text2);margin-top:8px;max-width:38ch}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;line-height:20px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:10px 16px 10px 0;border-bottom:1px solid var(--line);white-space:nowrap}th{font-weight:600;padding-top:0;vertical-align:top}th small{display:block;font-weight:400;font-size:13px;color:var(--text2)}th small.y{color:var(--red)}td.empty{color:var(--text2);white-space:normal;border:0;padding:16px 0}
+.pz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.5fr);gap:16px;align-items:end}.pz img{display:block;width:100%;height:120px;object-fit:cover;border-radius:8px;margin-bottom:12px}.pz div:last-child img{height:176px}.pz b{display:block;font-weight:600;font-size:15px;line-height:20px}.pz small{font-size:14px;line-height:20px;color:var(--text2)}
+
+#looks{background:var(--soft)}.lh{display:flex;justify-content:space-between;align-items:end;gap:24px 64px;flex-wrap:wrap}.lh label{font-size:15px;font-weight:600;width:min(320px,100%)}.lh input{display:block;width:100%;height:48px;margin-top:8px;padding:0 12px;border:1px solid #a79c9e;border-radius:8px;background:#fff;font-weight:400;font-size:16px}
+#th{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 16px;margin-top:40px}#th button{border:0;background:none;padding:0;text-align:left;cursor:pointer;font-weight:600;font-size:15px}
+.mini{container-type:inline-size;display:block;position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;margin-bottom:8px;background-size:cover;background-position:center}.mini>svg{position:absolute;inset:0;width:100%;height:100%}.mini span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5cqw;padding:0 9cqw;text-align:center}.mini b{font-size:6.6cqw;line-height:1.1;font-weight:700;max-height:2.2em;overflow:hidden;overflow-wrap:anywhere}.mini i{display:flex;gap:2cqw;width:100%}.mini u{flex:1;text-decoration:none;font-style:normal;font-weight:700;font-size:4.4cqw;line-height:11cqw;border:.8cqw solid;border-radius:1.6cqw;white-space:nowrap}
+#th [aria-pressed=true] .mini{outline:3px solid var(--red);outline-offset:3px}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px 64px}dl{display:grid;grid-template-columns:1fr 1fr;gap:32px 48px}dt{font-weight:600;font-size:18px;line-height:24px}dd{margin-top:8px;color:var(--text2)}
+#faq{padding-top:0}details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}summary{font-weight:600;font-size:17px;padding:16px 0;cursor:pointer}details p{color:var(--text2);padding-bottom:20px;max-width:64ch}
+#end{background:var(--deep);color:var(--on)}#end .bar{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:72px 0}footer{color:var(--on2);font-size:14px;line-height:20px;padding:24px 0;border-top:1px solid #ffffff1f;display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap}footer a{color:inherit}
+@media(max-width:940px){.demo{grid-template-columns:minmax(0,1fr)}#prizes{grid-template-columns:1fr 1fr}.steps li,.two,.lead{grid-template-columns:minmax(0,1fr)}.lead{padding-top:24px}#th{grid-template-columns:repeat(2,minmax(0,1fr))}section{padding:72px 0}#faq{padding-top:0}}
+@media(max-width:600px){.in{width:calc(100% - 32px)}header .b{display:none}header{height:64px}#stage{aspect-ratio:1}#stage iframe{width:480px;height:480px}.demo{margin:0 -16px;border-radius:0}.pz{align-items:start;gap:24px 12px;grid-template-columns:repeat(3,minmax(0,1fr))}.pz img{height:80px}.pz div:last-child{grid-column:1/-1}dl{grid-template-columns:1fr;gap:24px}#prizes button{grid-template-columns:40px 1fr;gap:0 8px}#prizes img{width:40px}#th{gap:16px 12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
 <div id="top"><div class="in">
-<header><strong><img src="mockup/logo.svg" alt="" width="32" height="32" style="vertical-align:-.28em;margin-right:9px">Siapa Bertuah</strong><span id="acc" style="display:flex;gap:10px"><a class="b g" href="mockup/login">Log in</a><a class="b p" href="mockup/login#register">Create free account</a></span></header>
-<div class="hero"><div><h1>Free lucky draw for any event</h1><p>Upload your list, add your prizes, and draw the winners live on the big screen.</p><a class="b p" href="mockup/login#register">Create free account</a></div>
-<div><div id="stage"></div><div class="ctl"><button class="b" id="draw">Draw 3 winners</button><span id="say">Try it. The names are examples.</span></div></div></div>
+<header><strong><img src="mockup/logo.svg" alt="" width="28" height="28">Siapa Bertuah</strong><span id="acc" style="display:flex;align-items:center;gap:24px"><a href="mockup/login">Log in</a><a class="b sm" href="mockup/login#register">Create free account</a></span></header>
+<div class="lead"><h1>Run your lucky draw live on the big screen</h1><div><p>Upload the guest list, add the prizes and draw winners with one click. Free for any event.</p><a class="b" href="mockup/login#register">Create free account</a></div></div>
+<div class="demo" id="demo"><div id="stage"></div>
+<div class="desk"><p>Your guests see the stage. You control it from here.</p>
+<div id="prizes" role="group" aria-label="Prize"></div>
+<div class="line"><span>Winners per draw</span><div class="seg" id="seg" role="group" aria-label="Winners per draw"></div></div>
+<div class="line"><span id="hint" aria-live="polite">Names are examples</span><button id="snd" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="w" d="M15.500 8.500a5 5 0 0 1 0 7M18.500 5.500a9 9 0 0 1 0 13"/><path class="x" d="m16 9 6 6m0-6-6 6"/></svg><span></span></button></div>
+<button class="b red" id="draw"></button></div></div>
 </div></div>
 
-<section><div class="in"><h2>Ready in three steps</h2>
+<section id="how"><div class="in"><h2>From guest list to winners</h2>
 <ol class="steps">
-<li><svg viewBox="0 0 320 190" aria-hidden="true"><rect x="62" y="28" width="196" height="134" rx="8" fill="#fff" stroke="#dedad6" stroke-width="2"/><path d="M62 36a8 8 0 0 1 8-8h180a8 8 0 0 1 8 8v22H62z" fill="#1f8a4c"/><g fill="#d5cfca"><path d="M78 74h44v9H78zM140 74h70v9h-70zM78 98h44v9H78zM140 98h88v9h-88zM78 122h44v9H78zM140 122h58v9h-58zM78 146h44v6H78zM140 146h78v6h-78z"/></g><g fill="#fff"><path d="M78 39h30v8H78zM140 39h44v8h-44z"/></g><circle cx="252" cy="142" r="27" fill="#c81e3a"/><path d="M252 155v-24m-10 9 10-10 10 10" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>1. Upload your list</h3><p>Use Excel or CSV, or paste the rows. Choose which details to show, such as name, ticket number or department.</p></li>
-<li><svg viewBox="0 0 320 190" aria-hidden="true"><g fill="#fff" stroke="#dedad6" stroke-width="2"><rect x="34" y="40" width="76" height="110" rx="8"/><rect x="122" y="40" width="76" height="110" rx="8"/></g><rect x="210" y="28" width="82" height="126" rx="8" fill="#f6cf69"/><g id="gift"><rect x="50" y="72" width="44" height="30" fill="#c81e3a"/><rect x="46" y="62" width="52" height="12" fill="#e0405a"/><path d="M68 62h8v40h-8z" fill="#f6cf69"/></g><use href="#gift" x="88"/><use href="#gift" x="179" y="-2"/><g fill="#d5cfca"><path d="M48 118h48v8H48zM56 132h32v7H56zM136 118h48v8h-48zM144 132h32v7h-32z"/></g><path d="M226 116h50v9h-50zM234 131h34v8h-34z" fill="#8a5a12"/></svg><h3>2. Add your prizes</h3><p>Set the picture, how many to give, and how many winners show with each click. The grand prize gets its own stage.</p></li>
-<li><svg viewBox="0 0 320 190" aria-hidden="true"><rect x="36" y="22" width="190" height="112" rx="6" fill="#2b0a14"/><path d="M36 28a6 6 0 0 1 6-6h28c0 50-10 80-34 92zM226 28a6 6 0 0 0-6-6h-28c0 50 10 80 34 92z" fill="#c81e3a"/><rect x="78" y="62" width="50" height="30" rx="4" fill="#fbeed6"/><rect x="134" y="62" width="50" height="30" rx="4" fill="#fbeed6"/><path d="M88 74h30v6H88zM144 74h30v6h-30z" fill="#2b0a14"/><path d="M127 134h8v24h-8zM96 158h70v6H96z" fill="#a39b96"/><rect x="216" y="104" width="82" height="54" rx="5" fill="#fff" stroke="#a39b96" stroke-width="3"/><path d="M206 160h102l-8 9h-86z" fill="#a39b96"/><rect x="232" y="122" width="50" height="19" rx="4" fill="#c81e3a"/></svg><h3>3. Open the screen and draw</h3><p>Each event has its own link. Show it on the stage screen, then run the draw from your admin page.</p></li>
+<li><div><h3>1. Upload your list</h3><p>Use Excel or CSV, or paste the rows. Choose which details appear on the screen and which stay private.</p></div><div class="scroll"><table id="people"></table></div></li>
+<li><div><h3>2. Add your prizes</h3><p>Set the picture and how many to give. The grand prize gets its own stage.</p></div><div class="pz" id="pz"></div></li>
+<li><div><h3>3. Draw, and keep the winners</h3><p>Open the event link on the stage screen and draw from your admin page. Every winner is saved with the prize and time, ready to export.</p></div><div class="scroll"><table><thead><tr><th>Winner</th><th>Ticket No</th><th>Prize</th><th>Time</th></tr></thead><tbody id="log"></tbody></table></div></li>
 </ol></div></section>
 
-<section id="looks"><div class="in"><h2>Choose a theme for your event</h2><p>Click one to see it on the stage above. You can also change the colours, layout, logo, music and sounds.</p><div class="th" id="th"></div></div></section>
+<section id="looks"><div class="in"><div class="lh"><div><h2>Make it look like your event</h2><p>Pick a theme to see it on the stage. Colours, layout, logo, music and sounds can be changed too.</p></div><label>Event name<input id="name" maxlength="40" autocomplete="off"></label></div><div id="th"></div></div></section>
 
-<section><div class="in fair"><div><h2>Every draw is random</h2><p>Your guests see the names roll and stop on the screen.</p></div>
+<section><div class="in two"><h2>Every draw is random</h2>
 <dl><div><dt>Same chance for everyone</dt><dd>Everyone who can win a prize has an equal chance in every draw.</dd></div>
 <div><dt>One person, one prize</dt><dd>Winners leave the next draws. You can turn this off if people may win again.</dd></div>
 <div><dt>Special awards are labelled</dt><dd>When the organiser chooses who gets an award, the stage screen says so.</dd></div>
 <div><dt>A list to keep</dt><dd>Export the winners, with their prizes and the time of each draw.</dd></div></dl></div></section>
 
-<section style="padding-top:0"><div class="in"><h2>Questions</h2><div class="faq">
+<section id="faq"><div class="in two"><h2>Questions</h2><div>
 <details><summary>Is it really free?</summary><p>Yes. Create an account and use it for your own events.</p></details>
 <details><summary>Can several events run at the same time?</summary><p>Yes. Each event has its own link, list, prizes and winners, so one draw never changes another.</p></details>
 <details><summary>Can I stop people from seeing the screen early?</summary><p>Yes. Close the screen until your event starts. Anyone who opens the link sees a closed page.</p></details>
 <details><summary>Can I use my real participant list now?</summary><p>Not yet. This is a demo version: it keeps everything in one browser, passwords are not checked, and all pages must be open in that same browser. Please use example names for now.</p></details>
 </div></div></section>
 
-<section id="end"><div class="in"><h2>Make your first event</h2><a class="b" href="mockup/login#register">Create free account</a></div></section>
-<footer><div class="in"><span>Siapa Bertuah by Webimpian. Demo version.</span><a href="mockup/login" style="color:#fff">Log in with a demo account</a></div></footer>
+<div id="end"><div class="in"><div class="bar"><h2>Set up your first event</h2><a class="b" href="mockup/login#register">Create free account</a></div>
+<footer><span>Siapa Bertuah by Webimpian. Demo version.</span><a href="mockup/login">Log in with a demo account</a></footer></div></div>
 
 <script src="mockup/shared.js"></script><script>{
-const $ = s => document.querySelector(s); let theme = 'gala', wait;
-const stage = $('#stage'), fit = () => { const f = stage.firstChild; if (f) f.style.transform = `scale(${stage.clientWidth / 1280})`; };
-const seen = new ResizeObserver(fit); seen.observe(stage);
-function play(lead) {
-  const f = document.createElement('iframe'); f.title = 'Example of the stage screen'; f.tabIndex = -1; f.src = `mockup/public.html?preview&sample&demo=${theme}&play=${Date.now() + lead}`;
-  stage.style.background = THEMES[theme].bg; stage.replaceChildren(f); fit(); $('#draw').disabled = true; $('#say').textContent = 'Drawing...';
-  clearTimeout(wait); wait = setTimeout(() => { $('#draw').disabled = false; $('#draw').textContent = 'Draw again'; $('#say').textContent = `${THEMES[theme].name} theme. The names are examples.`; }, lead + 4600);
+const $ = s => document.querySelector(s), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* The example event lives only in this page. It uses the same draw, stage and sounds as the real system. */
+const ev = addPhotos(sampleEvent()), OWN = 'photos/langkawi.jpg';
+Object.assign(ev, {name: 'Annual Dinner 2027', tagline: 'Lucky Draw', when: 'Saturday, 16 January 2027', theme: 'gala', confetti: 6, volume: 60});
+ev.prizes = ev.prizes.filter(p => p.type === 'draw'); ev.prizes[2].name = 'Langkawi trip'; ev.prizes[2].list = '';
+let sel = ev.prizes[0], count = 3, busy = false, sound = true;
+ev.stage = {view: 'ready', prize: sel.id}; sel.batch = count;
+
+const stage = $('#stage'), frame = document.createElement('iframe');
+const fit = () => { const k = stage.clientWidth / frame.offsetWidth; frame.style.transform = `scale(${k})`; frame.style.height = stage.clientHeight / k + 'px'; };
+const send = () => frame.contentWindow?.postMessage({demo: ev}, location.origin);
+stage.style.background = THEMES.gala.bg; frame.title = 'Example of the stage screen'; frame.tabIndex = -1; frame.src = 'mockup/public.html?preview&demo=gala';
+addEventListener('message', e => { if (e.source === frame.contentWindow && e.data === 'stage-ready') { send(); stage.classList.add('on'); } });
+stage.append(frame); new ResizeObserver(fit).observe(stage);
+
+/* Sound: same roll, winning sound and music as the admin page. Starts only after a click, as browsers require. */
+let ac, fx, mus, wake; const tunes = {}, TUNE = {warisan: 'warisan', gala: 'gala', raya: 'soft', cny: 'party', xmas: 'soft', family: 'party', corporate: 'soft'};
+const tune = k => tunes[k] ??= tuneBuffer(k, 44100);
+function musicOff(sec = .3) { clearTimeout(wake); if (!mus) return; const m = mus; mus = null; m.g.gain.cancelScheduledValues(ac.currentTime); m.g.gain.setTargetAtTime(0, ac.currentTime, sec); setTimeout(() => m.s.stop(), sec * 5000); }
+function hush() { fx?.disconnect(); fx = null; if (ac) musicOff(); }
+async function play(at, n) { // music goes down while the names roll, comes back after the win, then fades out
+  ac ??= new AudioContext(); await ac.resume(); if (!sound) return;
+  const grand = isGrand(sel), sec = calm ? 0 : ev.seconds, late = () => (at - Date.now()) / 1000 - (ac.outputLatency || ac.baseLatency || 0);
+  fx?.disconnect(); fx = soundOut(ac, ev); clearTimeout(wake);
+  if (!calm) rollSound(ac, fx, ev.effect, sec, n, Math.max(0, late()));
+  WINS[winKind(ev, grand ? 'g' : 'n')].make(ac, fx, Math.max(0, late() + sec + (calm ? 0 : .25)));
+  const kind = grand ? 'showdown' : TUNE[ev.theme], mine = fx, buf = await tune(kind); if (fx !== mine) return;
+  if (mus?.kind !== kind) { musicOff(); const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = buf; s.loop = true; g.gain.value = 0; s.connect(g).connect(ac.destination); s.start(); mus = {s, g, kind}; }
+  const g = mus.g.gain, t = ac.currentTime, end = t + Math.max(0, late()) + sec;
+  g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(.3, t + .4); g.linearRampToValueAtTime(.06, t + 2); g.setValueAtTime(.06, end + 2.5); g.linearRampToValueAtTime(.6, end + 6);
+  wake = setTimeout(() => musicOff(1.2), (end - t + 14) * 1000);
 }
-$('#draw').onclick = () => play(700);
-$('#th').innerHTML = Object.entries(THEMES).map(([k, t]) => `<button data-t="${k}">${artSvg(t)}${t.name}</button>`).join('') + '<div class="own">Or use your own background picture</div>';
-$('#th').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; theme = b.dataset.t; play(1100); scrollTo({top: 0}); };
+$('#demo').addEventListener('pointerenter', () => sound && tune(TUNE[ev.theme]), {once: true}); // music is ready before the first click
+document.addEventListener('visibilitychange', () => { if (document.hidden) hush(); });
+
+const most = () => Math.min(5, left(ev, sel)), each = () => Math.min(count, left(ev, sel));
+function desk() {
+  const done = ev.prizes.every(p => !left(ev, p)), n = each();
+  $('#prizes').innerHTML = ev.prizes.map(p => { const l = left(ev, p); return `<button data-p="${p.id}" class="${l ? '' : 'gone'}" aria-pressed="${p === sel}" ${busy ? 'disabled' : ''}><img src="${HERE + p.img}" alt=""><b>${esc(grandTitle(p))}</b><small>${isGrand(p) ? 'Grand prize, ' : ''}${l ? l + ' left' : isGrand(p) ? 'given out' : 'All given out'}</small></button>`; }).join('');
+  $('#seg').innerHTML = [1, 2, 3, 5].map(k => `<button data-n="${k}" aria-pressed="${k === n}" ${busy || k > most() ? 'disabled' : ''}>${k}</button>`).join('');
+  $('#draw').disabled = busy; $('#draw').textContent = busy ? 'Drawing' : done ? 'Start again' : !n ? 'Next prize' : `Draw ${n} winner${n > 1 ? 's' : ''}`;
+  $('#snd').setAttribute('aria-pressed', sound); $('#snd span').textContent = sound ? 'Sound on' : 'Sound off';
+  $('#log').innerHTML = ev.winners.length ? ev.winners.slice(-6).reverse().map(w => { const o = person(ev, w.person); return `<tr><td>${esc(o.d.Name)}</td><td>${esc(o.d['Ticket No'])}</td><td>${esc(grandTitle(ev.prizes.find(p => p.id === w.prize)))}</td><td>${new Date(w.at).toLocaleTimeString('en-GB')}</td></tr>`; }).join('') : '<tr><td class="empty" colspan="4">Draw on the stage above and your winners appear here</td></tr>';
+}
+function choose(p) { sel = p; sel.batch = each() || 1; ev.stage = {view: 'ready', prize: p.id}; send(); desk(); }
+$('#prizes').onclick = e => { const b = e.target.closest('[data-p]'); if (b && !busy) choose(ev.prizes.find(p => p.id === b.dataset.p)); };
+$('#seg').onclick = e => { const b = e.target.closest('[data-n]'); if (b && !busy) { count = +b.dataset.n; choose(sel); } };
+$('#snd').onclick = () => { sound = !sound; if (!sound) hush(); desk(); };
+$('#draw').onclick = () => {
+  if (busy) return; const next = ev.prizes.find(p => left(ev, p));
+  if (!next) { ev.winners = []; return choose(ev.prizes[0]); }
+  if (!left(ev, sel)) return choose(next);
+  const taken = new Set(ev.winners.map(w => w.person)), got = drawFrom(ev.people.filter(p => !taken.has(p.id)), each()), at = Date.now() + 700;
+  ev.stage = {view: 'draw', prize: sel.id, ids: got.map(p => p.id), at}; busy = true; send(); desk(); if (sound) play(at, got.length);
+  setTimeout(() => { busy = false; ev.winners.push(...got.map(p => ({person: p.id, prize: sel.id, at: Date.now()}))); desk(); }, 700 + (calm ? 0 : ev.seconds * 1000));
+};
+
+/* Themes: small stages with the visitor's own event name */
+const mini = (t, art, bg) => `<span class="mini" style="background-color:${t.bg};${bg || ''}">${art}<span style="font-family:${t.font.replace(/"/g, "'")};color:${t.ink}"><b class="en"></b><i>${['Aiman', 'Mei Yee', 'Kavitha'].map(n => `<u style="background:${t.card};color:${t.cardInk};border-color:${t.accent}">${n}</u>`).join('')}</i></span></span>`;
+$('#th').innerHTML = Object.entries(THEMES).map(([k, t]) => `<button data-t="${k}">${mini(t, artSvg(t))}${t.name}</button>`).join('') + `<button data-t="own">${mini({...THEMES.gala, ink: '#fff'}, '', `background-image:linear-gradient(#0007,#0007),url(${HERE + OWN})`)}Your own picture</button>`;
+const mark = () => document.querySelectorAll('#th button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === (ev.bgImage ? 'own' : ev.theme)));
+const named = () => document.querySelectorAll('.en').forEach(x => x.textContent = ev.name);
+$('#th').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; const own = b.dataset.t === 'own'; ev.theme = own ? 'gala' : b.dataset.t; ev.bgImage = own ? HERE + OWN : ''; stage.style.background = THEMES[ev.theme].bg; send(); mark(); $('#demo').scrollIntoView({block: 'center'}); };
+$('#name').value = ev.name; $('#name').oninput = e => { ev.name = e.target.value.trim() || 'Your event'; named(); send(); };
+
+const SAY = {main: 'Large on screen', sub: 'Small on screen', hide: 'Private'};
+$('#people').innerHTML = `<thead><tr>${ev.fields.map(f => `<th>${f}<small class="${ev.show[f] === 'hide' ? '' : 'y'}">${SAY[ev.show[f]]}</small></th>`).join('')}</tr></thead><tbody>${ev.people.slice(0, 5).map(p => `<tr>${ev.fields.map(f => `<td>${esc(p.d[f])}</td>`).join('')}</tr>`).join('')}</tbody>`;
+$('#pz').innerHTML = ev.prizes.map(p => `<div><img src="${HERE + p.img}" alt="">${`<b>${esc(grandTitle(p))}</b><small>${isGrand(p) ? 'Grand prize' : p.qty + ' to give'}</small>`}</div>`).join('');
+desk(); mark(); named();
+
 const d = readDb(), u = d?.users && me(d);
 if (u) { // already logged in: every button goes to their own page
   const to = u.role === 'super' ? ['mockup/superadmin', 'Superadmin'] : ['mockup/events', 'My events'];
-  $('#acc').innerHTML = `<a class="b p" style="display:inline-flex" href="${to[0]}">${to[1]}</a>`;
-  document.querySelectorAll('a[href$="#register"]').forEach(x => { x.href = to[0]; x.textContent = 'Open ' + to[1]; }); $('#end h2').textContent = 'Ready for your next draw?';
+  document.querySelectorAll('a[href$="#register"]').forEach(x => { x.href = to[0]; x.textContent = 'Open ' + to[1]; });
+  $('#acc').innerHTML = `<a class="b sm" style="display:inline-flex" href="${to[0]}">${to[1]}</a>`; $('#end h2').textContent = 'Ready for your next draw?';
 }
-play(1500);
 }</script>
 </body></html>

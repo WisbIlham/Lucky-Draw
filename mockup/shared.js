@@ -62,7 +62,7 @@ function sampleEvent() {
   const people = [];
   for (let i = 0; i < 140; i++) people.push({id:uid(), list:'Staff', d:{'Ticket No':'S'+(1001+i),'Name':first[i%20]+' '+last[(i*3+Math.floor(i/20))%10],'Department':dept[i%5],'Table':'Table '+(1+i%10),'Phone':'012-555 '+(1000+i*37%9000)}});
   for (let i = 0; i < 40; i++) people.push({id:uid(), list:'Guests', d:{'Ticket No':'G'+(2001+i),'Name':first[(i*7+3)%20]+' '+last[(i+Math.floor(i/20)+5)%10],'Department':'Guest','Table':comp[i%4],'Phone':'013-555 '+(1000+i*53%9000)}});
-  return {id:uid(), name:'Usahawan Kelantan 2027', tagline:'Forum Halatuju', when:'Selasa, 29 Disember 2026', where:'H Elite Design Hotel, Kota Bharu', partners:'', theme:'warisan', accent:'', logo:'', bgImage:'', effect:'reel', seconds:5, once:true,
+  return {id:uid(), name:'Majlis Makan Malam 2027', tagline:'Cabutan Bertuah', when:'Sabtu, 16 Januari 2027', where:'Dewan Contoh, Kuala Lumpur', partners:'', theme:'warisan', accent:'', logo:'', bgImage:'', effect:'reel', seconds:5, once:true,
     fields:['Ticket No','Name','Department','Table','Phone'], show:{'Name':'main','Ticket No':'sub','Department':'sub','Table':'hide','Phone':'hide'}, mask:{'Phone':true}, people,
     prizes:[
       {id:uid(),name:'RM100 voucher',qty:10,batch:5,list:'',type:'draw',award:[]},
